@@ -1,0 +1,38 @@
+# Game skills
+
+Describe a game development task to [`$game`](skills/game/SKILL.md) in Codex. It picks the specialist skills to use together.
+
+> $game The camera clips through the wall when I back through a doorway. Fix it without widening the door. Test both directions.
+
+## Install in a game project
+
+Open your game project and give your agent this prompt.
+
+> Install all skills from https://github.com/toRolex/game-skills in this project. Copy each folder under `skills/` into `.agents/skills/`. Keep the scripts, references, and licenses. Check for local edits before replacing anything. Verify that every link in `game/SKILL.md` resolves.
+
+Keep the skill folders side by side. You can also call a specialist directly.
+
+## Pick a skill
+
+| Skill | Example request |
+| --- | --- |
+| [`ambitious`](skills/ambitious/SKILL.md) | Spend an hour reducing camera jitter. Keep the best verified build. |
+| [`antialgorithm`](skills/antialgorithm/SKILL.md) | Give me two ways to cross a flooded station with one hand crank. |
+| [`game-art-direction`](skills/game-art-direction/SKILL.md) | Make the ticket booth the first thing players see in the fog. |
+| [`game-architecture`](skills/game-architecture/SKILL.md) | Check whether the player can pass the sofa with the door open. |
+| [`game-modeling`](skills/game-modeling/SKILL.md) | Verify that the suitcase lid pivots at the hinge after export. |
+| [`game-character`](skills/game-character/SKILL.md) | Find the frames where the hand slips off the crank. |
+| [`ui-workbench`](skills/ui-workbench/SKILL.md) | Compare three playable inventory layouts without revealing a favorite. |
+| [`game-audit`](skills/game-audit/SKILL.md) | Trace why canceling a conversation leaves movement locked. |
+| [`game-lookdev-loop`](skills/game-lookdev-loop/SKILL.md) | Match the reference at dusk and check reflections as the camera turns. |
+| [`game-craft-sweep`](skills/game-craft-sweep/SKILL.md) | Implement coyote time and input buffering. Test them together. |
+
+For a read-only lookup, use the [audit vocabulary](skills/game-audit/references/vocabulary.md) or the [craft catalog](skills/game-craft-sweep/catalog.md). Ask explicitly for a batch of changes to run `game-craft-sweep`.
+
+## Credits
+
+- [Ziwen's z-stack](https://github.com/duolahypercho/z-stack/tree/cee3a0ad6a46f6d26bdca74e11db9e72d2b56366/plugins/z-stack/skills) supplied the trial and audit workflows. Its scene, street, prop, character, and UI skills informed the production tools. [Ziwen](https://x.com/ziwenxu_) also inspired the craft sweep.
+- [mankidev's antialgorithm](https://github.com/mankidev/antialgorithm) supplied the creative prompts and tools.
+- [chazm](https://x.com/chazm_ball/status/2134099668636160373) inspired the scene comparisons and independent scoring. [Leo](https://x.com/Leo_Elory/status/2134772387082010894) inspired the time limits for focused experiments.
+
+The adapted skills include the original MIT notices for [z-stack](skills/ambitious/LICENSE) and [antialgorithm](skills/antialgorithm/LICENSE).
