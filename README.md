@@ -1,16 +1,16 @@
 # Game skills
 
-Describe a game development task to [`$game`](skills/game/SKILL.md) in Codex. It picks the specialist skills to use together.
+Use [`game`](skills/game/SKILL.md) with any coding agent that supports Agent Skills. Describe what you want to change and what must stay the same. The agent selects the relevant skills.
 
-> $game The camera clips through the wall when I back through a doorway. Fix it without widening the door. Test both directions.
+> Use the game skill. The camera clips through the wall when I back through a doorway. Fix it without widening the door. Test both directions.
 
 ## Install in a game project
 
-Open your game project and give your agent this prompt.
+Open the project root and give your agent this prompt.
 
-> Install all skills from https://github.com/toRolex/game-skills in this project. Copy each folder under `skills/` into `.agents/skills/`. Keep the scripts, references, and licenses. Check for local edits before replacing anything. Verify that every link in `game/SKILL.md` resolves.
+> Install all skills from https://github.com/toRolex/game-skills in this project. Copy each folder under `skills/` into `.agents/skills/`. Keep scripts, references, and licenses together. Preserve local edits. If you use a different project skills directory, link each shared skill there. Verify that `game` and each specialist appear in your skills list.
 
-Keep the skill folders side by side. You can also call a specialist directly.
+In Antigravity, type `/game`. In Codex, type `$game`. In other agents, select `game` by name. You can also call a specialist directly.
 
 ## Pick a skill
 
