@@ -1,16 +1,16 @@
 ---
 name: ui-workbench
-description: Compare 2-10 playable UI layouts or flows in one HTML file, including anonymous review. Use for open choices about a game's HUD, menus, inventory, map, or other screens, and to verify the chosen design in play. Skip exploration for a settled specification.
+description: Design HUDs, menus, inventories and in-world displays from gameplay captures, compare 2–10 playable UI options in one HTML file with optional blind review, or implement and verify a chosen design in play.
 ---
 
 # UI workbench
 
-Frame one choice around a player action, such as healing during a chase without losing sight of the exit. Answer advice-only questions in chat. For a settled pick, go directly to handoff or implementation.
+Frame one choice around a player action, such as healing during a chase without losing sight of the exit. Answer advice-only questions in chat. For a settled design or a local fix, go directly to [implementation](#carry-the-pick-into-the-game). For a flow-only comparison keep the approved look.
 
 ## Fix the comparison
 
 - Inspect the current screen, input mappings, and project design rules. Hold game tokens, copy, camera, resolution, UI scale, and pause rules fixed.
-- For overlays, start every option from the same permitted gameplay capture with fixed camera and scale, comparing target occlusion on busy and quiet backgrounds.
+- For overlays, start every option from the same permitted gameplay capture with fixed camera and scale, comparing target occlusion on busy and quiet backgrounds. For an open visual direction, [generate matched concepts](references/visual-targets.md#make-matched-concepts) before building the playable options. Stop after the requested deliverable for concept-only work.
 - Pick matching rows in [game scenarios](references/game-scenarios.md). Define entry, success, cancellation, and return to play with identical synthetic data across 2 to 4 scenarios, including one failure or interruption.
 - Honor requested candidate counts and project rules. Vary structure, navigation, or player actions. Choose 3 to 5 criteria that can change the decision.
 
@@ -31,6 +31,8 @@ uv run --no-project python .agents/skills/ui-workbench/scripts/scaffold.py \
 
 ## Blind review
 
+For static concepts, use [matched anonymous images](references/visual-targets.md#make-matched-concepts) and score only what the stills show. The following checks apply to playable comparisons.
+
 - Use a neutral filename, title, scene names, and scenario names. Keep the private mapping printed by `--blind` in the terminal outside the review file until all scores are recorded, implement each candidate under its assigned code such as `render_a()`, and never regenerate after mapping because regeneration reshuffles codes.
 - Exclude names, identifying comments, tradeoffs, Today and recommendations. Inspect source, DOM and captures. Check there is no saved preference or default selection.
 - Give independent reviewers only the neutral task, criteria, and playable HTML. Have them test every group, score each code, and return observations and a pick before reveal, then map scores back to original candidates.
@@ -47,4 +49,4 @@ Link the HTML and captures, state the trial action, and list untested devices or
 
 ## Carry the pick into the game
 
-Summarize the pick and test cases in handoff, writing a decision file only when requested or required. Stop here for prototype-only requests. When implementation is requested, build only the chosen behavior in the engine UI, run [in-game checks](references/game-scenarios.md#in-game-checks), and report engine evidence separately from browser results.
+Summarize the pick and test cases in handoff, writing a decision file only when requested or required. Stop here for prototype-only requests. For implementation, [rebuild the selected UI from live state](references/visual-targets.md#rebuild-and-compare-in-engine), run [in-game checks](references/game-scenarios.md#in-game-checks), and report engine evidence separately from browser results.

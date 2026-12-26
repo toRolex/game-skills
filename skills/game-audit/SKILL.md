@@ -1,13 +1,13 @@
 ---
 name: game-audit
-description: Diagnose player complaints such as 购物像填表 or missing world reactions, audit game systems, or wire NPC dialogue, subtitles, voice, ambience and quest outcomes. Use lookdev for a known visual mismatch.
+description: Diagnose game systems and player complaints, design and mix game audio (拟音、环境声、配音、声音设计), or wire NPC dialogue, subtitles and quest outcomes. Use lookdev for a known visual mismatch.
 ---
 
 # Game audit
 
-Keep diagnosis and audits read-only. Use code, existing logs and evidence. Do not build, launch, edit product files or touch saves. Check project rules, goals, design, play guide, tests and active build settings. Separate default play from debug, disabled and abandoned paths.
+For diagnosis and audits use only code, existing logs and evidence. During these read-only tasks do not build, launch, edit product files or touch saves. For requested production or fixes, use the relevant workflow below and verify the result in play. Check project rules, goals, design, play guide, tests and active build settings. Separate default play from debug, disabled and abandoned paths.
 
-- For dialogue, ambience, voice, subtitles, interruptions or quest consequences, go straight to [encounters](references/audio-dialogue.md).
+- For sound design, sourcing, voice production or mixing, follow [sound design](references/sound-design.md). For dialogue logic, subtitles, interruptions or quest outcomes use [encounters](references/audio-dialogue.md). Combine them for voiced encounters. Standalone sounds need no quest manifest.
 - For a question or symptom, narrow the [candidate mechanisms](references/symptoms.md) with the [vocabulary checks](references/vocabulary.md). Trace inputs and state changes. Rank causes with file and line, a disproof condition and a targeted test. Answer in chat unless asked for a report.
 - For a full audit, cover every vocabulary section. With `--sections`, use only the named headings. Follow the [audit brief](references/auditor-brief.md) sequentially or split independent tracks when delegation is authorized.
 - For `--plan-only <audit>`, leave the audit intact. Verify scope, totals, revision and high-impact citations. Flag stale evidence before planning.

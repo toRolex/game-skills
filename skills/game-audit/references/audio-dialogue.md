@@ -1,6 +1,6 @@
 # Sound, NPC dialogue and quest consequences
 
-For diagnosis, inspect shipped paths and existing logs only. For implementation, keep the project's runner, audio formats, assets and authoring files authoritative. Work through one encounter the player can trigger, interrupt, finish and revisit.
+For diagnosis, inspect shipped paths and existing logs only. For implementation, keep the project's runner, audio formats, assets and authoring files authoritative. Work through one encounter the player can trigger, interrupt, finish and revisit. For new recordings, effects or mix changes use [sound design](sound-design.md) alongside these checks.
 
 ## In-game checks
 
