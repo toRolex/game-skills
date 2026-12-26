@@ -1,6 +1,6 @@
 ---
 name: game
-description: 游戏开发总入口。根据目标选择专业技能，处理玩法、场景、资产、角色、界面和画面调优。
+description: 游戏开发总入口。根据目标选择专业技能，处理玩法、世界搭建、场景、资产、角色、界面和画面调优。
 ---
 
 按交付物打开下列相对链接，读所需的 SKILL.md 后直接执行。时限和制作任务可以组合。用户要求保持不变的部分只供核查。
@@ -9,6 +9,7 @@ description: 游戏开发总入口。根据目标选择专业技能，处理玩�
 | --- | --- |
 | 限时攻关、持续试验 | [ambitious](../ambitious/SKILL.md) |
 | 开放创意 | [antialgorithm](../antialgorithm/SKILL.md) |
+| 搭建可探索的 3D 场景、从单景扩到街区或整张地图、多机位分工 | 先读 [世界搭建](../game-lookdev-loop/references/world-building.md)，按单景实机、分区合图、整体光影的顺序衔接下列技能 |
 | 确定画风 | [game-art-direction](../game-art-direction/SKILL.md) |
 | 空间布局、通行 | [game-architecture](../game-architecture/SKILL.md) |
 | 资产、模型、枢轴 | [game-modeling](../game-modeling/SKILL.md) |

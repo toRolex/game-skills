@@ -10,7 +10,7 @@ Start with one player action, camera and first focal point. Respect existing cho
 - Fix the intended emotion, quiet background, platform, renderer, controls, viewport, movement and frame budget. Mark assumptions. Reuse the project brief. Create `docs/DESIGN.md` only when requested or required.
 - For photos, palettes and mixed light, [measure the reference](references/observations.md). Separate observations from possible mechanisms. Record provenance and permitted use. Exclude private references from distributed work.
 - With an open direction, run a [first-scene study](references/first-scene.md). Hold route and content constant across options. Vary the visual mechanism beyond tint. Follow the agreed count and approval process. Test settled choices directly.
-- For a new world, prove one traversable view before scaling. With a map, derive each target from a player-height blockout preserving shared geometry. Use lookdev scene matching for implementation.
+- For a new world, prove one traversable view before scaling. With a map, derive each target from a player-height blockout preserving shared geometry. For implementation follow [world building](../game-lookdev-loop/references/world-building.md) if installed.
 
 Include a competing signal, real UI and a transition. Can an unprompted player find and read the action at full size, reduced size and in motion? Time the target path. Distinguish concept, editor and substitute-device evidence.
 

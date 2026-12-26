@@ -1,6 +1,6 @@
 ---
 name: game-lookdev-loop
-description: Diagnose or polish an existing 3D game's lighting, materials, and shaders against real references. Use for 街道太假、像样板间、照着目标图做、转身就穿帮, cinematic lookdev, shimmer, matched screenshot reports, and visual regressions in motion.
+description: Build a playable 3D world from reference views, scale one scene to a district, or diagnose and polish an existing 3D game's lighting, materials, and shaders against real references. Use for 街道太假、像样板间、照着目标图做、转身就穿帮, cinematic lookdev, shimmer, matched screenshot reports, and visual regressions in motion.
 ---
 
 # Game lookdev loop
@@ -8,6 +8,8 @@ description: Diagnose or polish an existing 3D game's lighting, materials, and s
 Respect the approved look and framing. Use the project design brief if present, then the supplied references and scene. Identify the focal object, device and frame budget. State assumptions. Use art direction for open style choices.
 
 Consultations use existing evidence and leave files untouched. Audits stop after diagnosis. For reports alone verify capture comparability then go to reporting. For [scene matching and independent review](references/scene-match.md), choose review rules before tuning.
+
+For a new playable environment, multi-view build or district expansion, follow [world building](references/world-building.md) through the merged lighting pass. For a local fix, stay with the affected views below.
 
 ## Lock the comparison
 

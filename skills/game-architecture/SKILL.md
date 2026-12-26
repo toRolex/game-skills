@@ -7,6 +7,8 @@ description: Plan or audit playable 3D spaces, from streets and connected buildi
 
 Use the brief, agreed layout and adjacencies, routes, controller and camera. For advice, use existing evidence and reply in chat. Stop plans at the spatial study. Take builds and repairs through engine import and play.
 
+For playable world builds and multi-zone handoffs, use [world building](../game-lookdev-loop/references/world-building.md) if installed. Keep layout-only work scoped to the spatial study.
+
 ## Block out the route
 
 Set metric origin, floor datum, axes and camera height. Separate measurements, estimates and gameplay adjustments. Use permitted references for massing, street transitions and human scale. Invent original geometry for fictional places. Mark entry, first landmark, visible exit and tightest turn.
