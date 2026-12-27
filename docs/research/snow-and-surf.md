@@ -89,11 +89,11 @@
 
 滑雪项目按秒数追查镜头，冲浪项目按身体部位和动作阶段定位缺陷。两者都依赖能在修改后再次抵达的状态。下列方法按项目需要选用。
 
-1. **把「确定性时钟 + 可编程机位 + 状态注入接口」用于可重复的浏览器测试** → 参见 [`skills/game/browser-game.md`](../../skills/game/browser-game.md)
+1. **把「确定性时钟 + 可编程机位 + 状态注入接口」用于可重复的浏览器测试** → 参见 [`skills/game/references/browser-game.md`](../../skills/game/references/browser-game.md)
    - **依据**：Powder Line 首轮就要求 `?demo=1&seed=&t=` 单一确定性时钟与 `seek(t)`（[`PROMPTS.md#L15`](https://github.com/SignalShinobi/powder-line/blob/b2487dfafff4aed06e091e6628e4eae317aa2aa1/PROMPTS.md#L15)、[`src/main.js#L71-L86`](https://github.com/SignalShinobi/powder-line/blob/b2487dfafff4aed06e091e6628e4eae317aa2aa1/src/main.js#L71-L86)）；巨浪暴露 `window.__game` 冻结帧/步进/自由机位，并在测试脚本注入确定性 PRNG 替换 `Math.random`（[`game/js/main.js#L8`](https://github.com/ammosu/opus56-surf/blob/6944196d50a40a2b86bb908ee9a405e045dcbbce/game/js/main.js#L8)、[`tools/lab.js#L15-L21`](https://github.com/ammosu/opus56-surf/blob/6944196d50a40a2b86bb908ee9a405e045dcbbce/tools/lab.js#L15-L21)）。
    - **建议**：在测试构建中提供可复现的操作入口（确定性固定步长、种子 PRNG、`seek(t)` 或冻结步进、独立机位覆盖与记录实际渲染器以区分硬件和软件测试）。
 
-2. **用 CPU/GPU 同源查表减少程序化动态曲面的穿模/浮空** → 参见 [`skills/game/browser-game.md`](../../skills/game/browser-game.md)
+2. **用 CPU/GPU 同源查表减少程序化动态曲面的穿模/浮空** → 参见 [`skills/game/references/browser-game.md`](../../skills/game/references/browser-game.md)
    - **依据**：Powder Line 的 `ground()`/`shoreDistance()` 驱动碰撞与环形 FP16 高度纹理（[`src/run.js#L69-L125`](https://github.com/SignalShinobi/powder-line/blob/b2487dfafff4aed06e091e6628e4eae317aa2aa1/src/run.js#L69-L125)、[`src/slope.js#L20-L50`](https://github.com/SignalShinobi/powder-line/blob/b2487dfafff4aed06e091e6628e4eae317aa2aa1/src/slope.js#L20-L50)）；巨浪将动态卷浪截面与朝太阳厚度烘焙进单张 `RGBA32F` 查表同时喂给 JS 物理与顶点着色器（[`game/js/wave.js#L14-L84`](https://github.com/ammosu/opus56-surf/blob/6944196d50a40a2b86bb908ee9a405e045dcbbce/game/js/wave.js#L14-L84)）。
    - **建议**：补充“复杂曲面（浪、坡、地形）先建 CPU/GPU 共享参数场或查表，长距离高度存相对差值防 FP16 台阶”条目。
 
@@ -111,7 +111,7 @@
    - **盲评 + 显式负面清单**：Powder Line Prompt 4 的“匿名送审问是不是实拍”（[`PROMPTS.md#L74-L78`](https://github.com/SignalShinobi/powder-line/blob/b2487dfafff4aed06e091e6628e4eae317aa2aa1/PROMPTS.md#L74-L78)）与本库 `scene-match.md` 的匿名独立评审高度互补，可补入“除单帧外必须送短片/慢放片段，防静态好看但运动滑步/闪烁”。
    - **音频自动初筛与离线同步**：巨浪用 `AnalyserNode` 校验 Web Audio 有真实非削波波形输出（[`tools/play.js#L9`](https://github.com/ammosu/opus56-surf/blob/6944196d50a40a2b86bb908ee9a405e045dcbbce/tools/play.js#L9)、[`tools/play.js#L19`](https://github.com/ammosu/opus56-surf/blob/6944196d50a40a2b86bb908ee9a405e045dcbbce/tools/play.js#L19)）并用 `OfflineAudioContext` 离线下混同步录像音轨（[`tools/demo_audio.js#L6-L9`](https://github.com/ammosu/opus56-surf/blob/6944196d50a40a2b86bb908ee9a405e045dcbbce/tools/demo_audio.js#L6-L9)），但仍须像其 README 一样显式声明“不能替代真人试听与试玩”。
 
-6. **移动端抗闪烁与长时间试验的恢复** → 参见 [`skills/game/browser-game.md`](../../skills/game/browser-game.md) 与 [`skills/ambitious/SKILL.md`](../../skills/ambitious/SKILL.md)
+6. **移动端抗闪烁与长时间试验的恢复** → 参见 [`skills/game/references/browser-game.md`](../../skills/game/references/browser-game.md) 与 [`skills/ambitious/SKILL.md`](../../skills/ambitious/SKILL.md)
    - **移动端渲染检查项**：无 MSAA 浮点目标先试 FXAA；高频程序化噪声与晶闪按 `fwidth` 像素足迹衰减；低 tap 阴影避用每像素随机旋转核改固定核双线性 PCF；加帧耗中位数驱动的动态像素比降档。
    - **长时限试验检查点与收尾清理**：沿用 Powder Line 的“每轮通过即保留可用构建快照 + 两行变更笔记”防额度中断（[`PROMPTS.md#L89`](https://github.com/SignalShinobi/powder-line/blob/b2487dfafff4aed06e091e6628e4eae317aa2aa1/PROMPTS.md#L89)）；同时针对其重构遗留 3 个死文件与失效 npm 脚本的教训，可在重构结束时增加“检查未引用源码、悬空脚本与废弃测试状态名”门禁。
 

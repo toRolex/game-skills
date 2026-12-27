@@ -16,6 +16,8 @@ Compare matched runs. For game feel, use playable comparisons or observed inputs
 
 Report the retained build, measured change, proof, rejected approaches, harder tests, limitations and remaining human decisions. Claim only measured gains.
 
+For low-intervention game production, use the [brief and replay](../game/references/autonomous-play.md) with the production skill when installed. Reserve time to record and inspect the final walkthrough. A deadline alone does not request sustained work.
+
 ## Optional records
 
 Run [ambition.py](scripts/ambition.py) at the project root. Use subcommand `--help` for fields. Keep secrets out of records.

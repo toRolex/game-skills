@@ -2,7 +2,7 @@
 
 [Majid Manzarpour 的第三方技能包](https://github.com/majidmanzarpour/threejs-game-skills/blob/def2d5b2525bde4cfc1a4f4be33049f7a09c60c9/README.md#L1-L9)（`def2d5b`）覆盖 Three.js 浏览器游戏的新建、改进和交付，不能据此归因于 Leo。本库对照基线以 `feec7c31f97046b5decfb843fd5013f3755e0c5d` 为准。以下是源码对照与建议验收，未安装或运行上游工具。
 
-**本次落地。** 在[浏览器流程](../../skills/game/browser-game.md)里，先列本轮必须看到的状态，再用真实输入证明玩家能抵达。在[九章制作流程](../../skills/game/production.md)里，把命中、音效、特效和取消放回同一段连续回放。保留现有技能分工，不加第二套入口。
+**本次落地。** 在[浏览器流程](../../skills/game/references/browser-game.md)里，先列本轮必须看到的状态，再用真实输入证明玩家能抵达。在[九章制作流程](../../skills/game/production.md)里，把命中、音效、特效和取消放回同一段连续回放。保留现有技能分工，不加第二套入口。
 
 十项分别接入现有制作流程、浏览器、画面、界面、建模和声音技能。新增[检查图工具](../../skills/game-lookdev-loop/references/review-sheets.md)用于复查姿态、接触和特效时间。下文的验收场景供使用时选择，本次工具实测范围见[运行记录](snow-and-surf.md#五本次运行)和[测试代码](../../tests/review-sheet.test.mjs)。
 
@@ -32,7 +32,7 @@
 
 ## 5. [threejs-game-ui-designer](https://github.com/majidmanzarpour/threejs-game-skills/blob/def2d5b2525bde4cfc1a4f4be33049f7a09c60c9/skills/threejs-game-ui-designer/SKILL.md#L20-L32) · 看见按钮还要按得到
 
-- **已有**　[界面场景](../../skills/ui-workbench/references/game-scenarios.md)已要求检查长文本、安全区、遮挡、取消及恢复控制，[浏览器流程](../../skills/game/browser-game.md)已有双指与失焦检查。
+- **已有**　[界面场景](../../skills/ui-workbench/references/game-scenarios.md)已要求检查长文本、安全区、遮挡、取消及恢复控制，[浏览器流程](../../skills/game/references/browser-game.md)已有双指与失焦检查。
 - **取舍**　补充[数字宽度](https://github.com/majidmanzarpour/threejs-game-skills/blob/def2d5b2525bde4cfc1a4f4be33049f7a09c60c9/skills/threejs-game-ui-designer/references/ui-patterns.md#L13-L21)和[指针穿透检查](https://github.com/majidmanzarpour/threejs-game-skills/blob/def2d5b2525bde4cfc1a4f4be33049f7a09c60c9/skills/threejs-game-ui-designer/references/ui-patterns.md#L49-L56)。从 HUD 空隙起拖仍能转动视角，模态菜单应拦住底层动作。按玩法划区，不固定四角布局。
 - **验收**　窄屏分数从 99 到 100 时暂停键不跳。两指边走边转，松开一指、切后台再返回，无粘键或误触。[移动测试分支用鼠标拖摇杆](https://github.com/majidmanzarpour/threejs-game-skills/blob/def2d5b2525bde4cfc1a4f4be33049f7a09c60c9/skills/threejs-gameplay-systems/assets/threejs-vite-game/tests/visual.spec.ts#L62-L84)，不能证明多点触控或真机表现。
 

@@ -12,7 +12,7 @@ Open the project root and give your agent this prompt.
 
 In Antigravity, type `/game`. In Codex, type `$game`. In other agents, select `game` by name. You can also call a specialist directly.
 
-For a full game, follow the [production guide](skills/game/production.md) from the first player choice through a replay of the delivered build. For Three.js, procedural scenes, shaders or a standalone HTML file, see [browser games](skills/game/browser-game.md) and the [offline replay helper](skills/game/scripts/check-offline.mjs).
+For a full game, follow the [production guide](skills/game/production.md) from the first player choice through a replay of the delivered build. For Three.js, procedural scenes, shaders or a standalone HTML file, see [browser games](skills/game/references/browser-game.md) and the [offline replay helper](skills/game/scripts/check-offline.mjs).
 
 For multi-view assets, motion sequences, contact close-ups and effect timing, [generate review sheets](skills/game-lookdev-loop/references/review-sheets.md) from a GLB, stills or a video. Each PNG comes with a JSON record of the inputs and potential capture problems.
 

@@ -11,8 +11,10 @@ description: 游戏开发总入口。从参考影像探索玩法、制作或验�
 
 | 目标 | 技能 |
 | --- | --- |
+| 一句话做游戏、补充物件或事件、低干预制作、按试玩反馈只改一处 | 动手或派工前用[需求展开与自主制作](references/autonomous-play.md)，保留用户锁定项 |
+| 录制功能讲解、交付自主制作的可玩版本 | [实机回放与字幕](references/walkthrough.md)，与网页生成参考分开 |
 | 限时攻关、持续试验 | [ambitious](../ambitious/SKILL.md)，与制作技能合用 |
-| Three.js、浏览器里的程序化场景与自定义着色器、单 HTML 交付 | [浏览器游戏制作与验收](browser-game.md)，保留已有引擎 |
+| Three.js、浏览器里的程序化场景与自定义着色器、单 HTML 交付 | [浏览器游戏制作与验收](references/browser-game.md)，保留已有引擎 |
 | 从单景扩到整张地图、按机位分工 | 先读[世界搭建](../game-lookdev-loop/references/world-building.md)，再按下列分工合图 |
 | 确定画风、首景选稿 | [game-art-direction](../game-art-direction/SKILL.md) |
 | 空间布局、通行 | [game-architecture](../game-architecture/SKILL.md) |
