@@ -32,6 +32,8 @@ Route through existing volume controls. Set the most important cue first, bring 
 
 ## Prove the change
 
+For a reference comparison, identify which layers were kept, replaced or deliberately omitted. Pair each claimed layer with a player action or reachable environment and a timestamp in the recorded output. At peak overlap, check that the action the player needs to recognize is still audible. A file in the bank does not establish playback.
+
 Replay the baseline path at the same gain. Include a quiet interval, the busiest overlap, an interruption and re-entry when applicable. Compare input, contact, audible onset and visible result on one timeline. Check what a listener can identify without the picture and what a player still understands muted. Fix the responsible source, event, spatial setting or mix and replay the failed portion with its neighbors.
 
 When available, use FFmpeg on the actual output capture to localize defects. Select the intended track. The first command reports sample peaks and RMS per channel. The second reports integrated loudness and true peak for a representative passage.

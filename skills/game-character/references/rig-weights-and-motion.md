@@ -41,3 +41,10 @@ With `--render-dir`, inspect the four bind PNGs and every sampled frame PNG. Add
 2. **Joint stress (arm raise 90 and 150 degrees, deep squat, torso twist).** Check shoulder candy-wrapper collapse, armpit pinching, elbow or knee volume loss, and inner body poke-through.
 3. **Locomotion and contact.** Check weight shift over the planted foot, heel-flat-toe roll, arm and pelvis counter-swing, and zero floor penetration.
 4. **Facial close-ups (if rigged).** Check blink seal without eyeball poke-through, jaw open without cheek tear, and gaze alignment.
+
+## 5. Runtime motion checks
+
+- **Held items.** Use a permitted moving reference for complex actions. Compare preparation, contact, release and the first controllable frame at matching speed and FOV. Hold aim constant while strafing left and right, then turn in place. Reverse direction, start and stop sprinting, and cancel mid-action. Check inertia, silhouette and when the player can steer again.
+- **Ensemble.** Compare body proportions, hair, clothing and silhouettes at the same gameplay distance. Multiple required roles are separate characters, not competing designs for one role. Check the rights to the body, clips and export independently of tool access.
+- **Clip reuse.** Map rest pose, axes and scale. Choose a full stride between matching support phases, align root travel to speed, and blend idle, walk, turn and sit on the target rigs. Test upper-body actions over the blend. Inspect feet and clothing on contrasting builds in the assembled scene.
+- **Export loss.** Compare the source with the loaded mesh at conversation distance. Where weights, bones or shape keys were dropped, check elbows, collar, seat contact and expression. Follow one voiced line through export, gameplay and interruption. Confirm jaw, gaze and expression follow the correct speaker and reset on exit or skip. Identify any performance retained only in the source.

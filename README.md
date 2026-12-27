@@ -12,6 +12,10 @@ Open the project root and give your agent this prompt.
 
 In Antigravity, type `/game`. In Codex, type `$game`. In other agents, select `game` by name. You can also call a specialist directly.
 
+For a full game, follow the [production guide](skills/game/production.md) from the first player choice through a replay of the delivered build. For Three.js, procedural scenes, shaders or a standalone HTML file, see [browser games](skills/game/browser-game.md) and the [offline replay helper](skills/game/scripts/check-offline.mjs).
+
+If you use pstack, you can ask `reframe` to explore the terminology first, then give the selected brief to `game` in a separate turn. `reframe` stops after rewriting. On its own, `game` looks up relevant terms while the design is open.
+
 ## Pick a skill
 
 | Skill | Example request |
@@ -31,8 +35,8 @@ For a read-only lookup, use the [audit vocabulary](skills/game-audit/references/
 
 ## Credits
 
-- [Ziwen's z-stack](https://github.com/duolahypercho/z-stack/tree/cee3a0ad6a46f6d26bdca74e11db9e72d2b56366/plugins/z-stack/skills) supplied the trial and audit workflows. Its scene, street, prop, character, and UI skills informed the production tools. [Ziwen](https://x.com/ziwenxu_) also inspired the craft sweep.
+- [Ziwen's z-stack](https://github.com/duolahypercho/z-stack/tree/cee3a0ad6a46f6d26bdca74e11db9e72d2b56366/plugins/z-stack/skills) supplied the trial and audit workflows. Its scene, street, prop, character, and UI skills informed the production tools. [Ziwen’s audit vocabulary](https://x.com/ziwenxu_/status/2129076297951322265) cites [Poteto on learning new words](https://x.com/poteto/status/2128224903812006072). [Ziwen’s second list](https://x.com/ziwenxu_/status/2132028116604178724) inspired the craft sweep.
 - [mankidev's antialgorithm](https://github.com/mankidev/antialgorithm) supplied the creative prompts and tools.
-- [chazm](https://x.com/chazm_ball/status/2134099668636160373) inspired the scene comparisons and independent scoring. [Leo](https://x.com/Leo_Elory/status/2134772387082010894) inspired the time limits for focused experiments.
+- [chazm](https://x.com/chazm_ball/status/2134099668636160373) inspired the scene comparisons and independent scoring. His [production video](https://www.youtube.com/watch?v=-0jN9buYPJE) informed the nine stages in the guide. [Leo](https://x.com/Leo_Elory/status/2134772387082010894) inspired the time limits for focused experiments.
 
 The adapted skills include the original MIT notices for [z-stack](skills/ambitious/LICENSE) and [antialgorithm](skills/antialgorithm/LICENSE).

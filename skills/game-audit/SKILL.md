@@ -1,6 +1,6 @@
 ---
 name: game-audit
-description: Diagnose game systems and player complaints, design and mix game audio (拟音、环境声、配音、声音设计), or wire NPC dialogue, subtitles and quest outcomes. Use lookdev for a known visual mismatch.
+description: Audit gameplay against references and skill instructions, diagnose player complaints or missing physical interactions, design and mix game audio (拟音、环境声、配音、声音设计), or wire NPC dialogue, subtitles and quest outcomes. Use lookdev for a known visual mismatch.
 ---
 
 # Game audit
@@ -16,7 +16,21 @@ For subjective complaints, compare two plausible choices from the same state bef
 
 Stop at evidence for diagnosis. If asked to fix a problem, diagnose first, then implement separately within the existing interface. Carry the smallest falsifiable check into the fix. Bound a timed trial to that check. An audit never starts a bulk sweep.
 
-## Report
+## Reference audit
+
+When asked whether production followed a method, use one row per relevant action or chapter. Judge three questions independently.
+
+1. Does the skill cover the reference? Cite the source moment and the instruction that should trigger. Separate demonstrated methods from project additions.
+2. Did the team follow that instruction? Trace the active input path to the loaded build and actual output. Identify skipped steps, stale evidence and unverified steps separately.
+3. Does the result match the intended experience? Compare equivalent moments in play, including visible, audible and control differences. A substitute tool can achieve the same result.
+
+For everyday actions, start at each state change in scope. Ask what the player sees and hears before, during and after it. Flag actions reduced to a message or a stat change when a bodily action was intended. Distinguish deliberate abstraction from missing feedback. Check interruption on both sides of the commit and the next action after reload.
+
+Use the [evidence format](../game/production.md#实测回执). A missing rule goes to the skill owner. A missed step goes to the implementer. Missing evidence leaves that claim open.
+
+## Vocabulary audit report
+
+Use this format for vocabulary audits only. A reference comparison uses the three questions above.
 
 Write a file only on request, at the agreed path or `docs/GAME-AUDIT.md`. Preserve user content. Record build, revision, scope, evidence limits and the actual loop. Flag deviations from intended play.
 

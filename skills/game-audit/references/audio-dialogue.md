@@ -2,8 +2,15 @@
 
 For diagnosis, inspect shipped paths and existing logs only. For implementation, keep the project's runner, audio formats, assets and authoring files authoritative. Work through one encounter the player can trigger, interrupt, finish and revisit. For new recordings, effects or mix changes use [sound design](sound-design.md) alongside these checks.
 
+## Stage a quest
+
+Give the speaker a reason to approach or wait, a visible activity and a concrete request. When dialogue choices are open, let the player ask a question that changes what they know or can do before committing. For example, asking about a locked gate could reveal a second entrance. Make the answer observable there. Compare accepting immediately, asking first and walking away from the same starting state. Keep intentional linearity and silent or text-only presentation.
+
+For face-to-face delivery, time the look, gesture and mouth movement to the final line. Check the listener during a pause. Cut the line short and re-enter. The correct speaker must resume or acknowledge the choice without granting a second reward. Check what a player can still understand with speech muted.
+
 ## In-game checks
 
+- When an NPC and a location or another quest share a menu, enter separately from each focus. Compare speaker, subtitle, default selection, first confirmation and actual quest change. Try a return visit with a different quest active. Preserve an explicit choice before irreversible consequences. For face-to-face speech check the [loaded performance](../../game-character/references/rig-weights-and-motion.md#5-runtime-motion-checks).
 - Define the trigger, prerequisites and allowed input during speech. Crossfade zone loops, place positional emitters and give dialogue its own bus. Turn the camera to check direction. Cross the boundary twice to catch duplicate loops.
 - Map stable line IDs to speakers, localized subtitles, recordings and feedback. Use authorized recordings or performances, or an approved text-only fallback. Check duration, clipping, distance, occlusion and subtitle length on target. Duck surrounding sound only during speech. Scope input and mix changes to this conversation.
 - Show price, risk or consequences before commitment. Recheck requirements on acceptance. Apply effects and save quest progress together once, then update the HUD. Compare two choices from the same save. Reload and revisit the next day to check inventory, rewards and branch persistence.

@@ -38,6 +38,10 @@ Read [visuals.md](visuals.md) before any visual or interface work: posters, cove
 - Make options differ in kind, not minor variations of one safe idea. Include at most one safe option, label it clearly, and never make it the only viable choice.
 - Give one recommendation with rationale when the format allows, waiting until reveal in blind comparisons.
 
+## Before showing the work
+
+Could this fit another project unchanged? Would most people pick it first? Which detail in this brief justifies it? Revise a generic choice or keep it for a concrete reason. For an interface, test that the player can still identify the action on a busy frame.
+
 ## Escape traps and move history
 
 Reject reflexes this skill itself creates:

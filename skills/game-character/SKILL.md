@@ -1,6 +1,6 @@
 ---
 name: game-character
-description: Create or verify game characters, rigs and animation. Use for turnaround views, skinning, contacts, 从动作视频提取轨迹, reconstructing editable 3D targets, or baking tracked positions onto Blender rig controls.
+description: Create or verify characters, rigs, animation, viewmodels, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 从动作视频提取轨迹 or baking tracked targets onto Blender controls.
 ---
 
 # Game character
@@ -10,6 +10,18 @@ Check the existing rig, clips, and project conventions first. Identify stage, bo
 For footage, tracked 3D points, or a Blender control bake, follow [video tracking and motion transfer](references/motion-transfer.md). Map each tracked point to a movable control bone by hand and verify the saved action on the rig before testing in game.
 
 Own the rig, deforming clothing, animation, and contact timing. Rigid gear uses the model's local attachment transform and agreed socket and camera convention. Report a wrong pivot to the model owner instead of compensating in the rig.
+
+## First-person actions
+
+For a new viewmodel, capture a clean gameplay frame. If the look is open, sketch alternative hand, cuff and tool silhouettes over that same frame. Keep FOV and the interaction target fixed. Choose by grip readability and how much the raised tool hides while moving. Rebuild the pick on the actual rig. Test the bare rig and grip before fitting clothing. Compare the selected combination indoors and outdoors with the HUD on and off. Separate material color from lighting or an overlay that darkens the entire view.
+
+For a physical interaction, trace one object from its resting place to the grip and back or to its intended destination. Agree with gameplay on when possession changes and when the effect commits. Preserve the world pose at handoff. Check both the hand and the original site for duplicates, missing frames or sliding. Try an angled approach and the outer edge of the prompt. If the grip is out of reach, move into a reachable stance along a clear path or prompt the player to approach.
+
+Compare temporary use with intentional equipment. Start empty and holding another item. Interrupt before contact, after commitment and during release. Check the item, resource cost, next input and restored save against the intended outcome. For movement, groups or speaking characters use [runtime motion checks](references/rig-weights-and-motion.md#5-runtime-motion-checks).
+
+## NPC ensembles
+
+Start each role from what a player needs to recognize before hearing a line. Pair a silhouette cue with a characteristic action. Build variants from compatible bodies and clips. Vary posture, timing and clothing where the role motivates them. Stage the cast together at approach distance, hide labels, then swap positions and lighting. If the intended speaker becomes ambiguous, fix the cue before adding face detail. Check [locomotion and performance in play](references/rig-weights-and-motion.md#5-runtime-motion-checks).
 
 ## Turnaround and proportions
 

@@ -1,11 +1,15 @@
 ---
 name: ui-workbench
-description: Design HUDs, menus, inventories and in-world displays from gameplay captures, compare 2–10 playable UI options in one HTML file with optional blind review, or implement and verify a chosen design in play.
+description: Design or verify HUDs, menus, quick slots, equipment wheels, inventories, in-world displays and resume transitions. Compare 2–10 playable options over gameplay captures in one HTML file, optionally blind, or implement the selected UI in play.
 ---
 
 # UI workbench
 
 Frame one choice around a player action, such as healing during a chase without losing sight of the exit. Answer advice-only questions in chat. For a settled design or a local fix, go directly to [implementation](#carry-the-pick-into-the-game). For a flow-only comparison keep the approved look.
+
+For equipment or continuing a save, use the matching [game scenarios](references/game-scenarios.md) even for a settled design. Preserve approved bindings and display policy. Test discovery with the ordinary HUD before showing instructions to the tester.
+
+For open choices in layout, scene dressing or copy, apply [antialgorithm](../antialgorithm/SKILL.md) when available. Keep approved references, controls and legibility fixed.
 
 ## Fix the comparison
 
