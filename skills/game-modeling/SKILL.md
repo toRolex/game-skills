@@ -10,6 +10,8 @@ description: >-
 
 # Game modeling
 
+For a hand, wrist or other human part, even in a prop close-up, use [character source and grip checks](../game-character/SKILL.md#body-and-hand-shots) before modeling. Keep the rigid prop on its agreed attachment.
+
 Run only the requested stages. Leave source files untouched during GLB checks, reference critiques, or advice-only questions, and do not refresh indexes or render previews for advice. For repairs, keep a recoverable master, test changed parts with neighbors, and update catalog previews only after acceptance.
 
 Character anatomy, deforming clothing, and skinning belong to `game-character`. Room layout and circulation belong to `game-architecture` when available.

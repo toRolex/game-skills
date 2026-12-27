@@ -4,6 +4,18 @@
 
 开放制作和试玩返修先按[需求展开与自主制作](references/autonomous-play.md)确定允许发挥的范围。制作阶段仍按以下章节选择。
 
+## 开工与扩量
+
+Chaz M 的[九章](#九章对照)优先指导制作工艺，Leo 的[原始指令与过程图](references/autonomous-play.md#leo-的公开案例)优先指导任务边界、限时试验与反馈。下列验收步骤由本库补充。在原任务、派工单或已有日志中留下证据即可。单点修复用原缺陷的复现步骤作样本。
+
+1. **定范围。** 写出原要求、锁定项、主动排除项和可观察的结果。把镜头拆到实际出现的角色、场景、道具、动作、声音和界面。分别标明参考用于选工艺、定外观还是直接作为获准素材。预渲染也要能追到场景、角色和动作源。
+2. **查资产再选方法。** 在建模、搭渲染器或派制作任务前查项目定案、资产索引、源工程和实际加载项。逐个共享对象给出路径或 ID、可用状态、复用或改造决定。找不到就列查过的范围，失配就给出具体证据。对照相应章节说明替代方法、原因和同条件验证办法。更换素材来源不自动授权重做角色。
+3. **先验最难的一段。** 固定机位或输入，用真实共享资产试出最可能失败的接触、转身或状态变化。保留目标、样片与通过条件。接收人在目标环境核对实际加载版本，缺证据或失败就留作试验。只有该方法通过才扩到依赖它的镜头或全图。独立工作照常继续。
+4. **按批准范围分工。** 可并行时传原要求、相应章节、共享源版本、坐标与事件、允许改动的文件和回传证据。指定一人合并复验。共用骨架或物件由一个来源维护，各镜头只交动作、装配或明确批准的变体。
+5. **返修追到原因。** 同类缺陷修后再现，暂停同法扩量，回查资产、骨架、机位或状态来源。用原失败片段对比另一种解法，再验未调过的角度或输入。分别报告流程证据与成品表现。评分不能替代缺失的来源或实机证据。
+
+**非交互镜头与交互分开验。** 过场看连续播放、切点、人物一致性与实际存在的跳过或衔接。只有交互动作才测中断、重触发和控制恢复。需要生成动作参考时按[网页交接](../game-character/references/motion-transfer.md#网页生成与回传)执行。
+
 ## 从参考选玩法
 
 1. 逐份标明要借的是氛围、操作复杂度、镜头还是规则。照片的直闪可以只指导曝光。用户说“像它一样简单”时，先找出能省掉的判断和按键。
@@ -15,15 +27,15 @@
 
 | 原片 | 制作方法 | 交回什么 |
 | --- | --- | --- |
-| [02:17 Game Idea](https://www.youtube.com/watch?v=-0jN9buYPJE&t=137s) | 筛掉常见点子，组合参考里的视角和体验 | [同起点对照](#从参考选玩法)中两种操作的后果和反例 |
-| [02:46 Concept Art](https://www.youtube.com/watch?v=-0jN9buYPJE&t=166s) | 从想玩的画面中选一个能落地的首景 | [同机位首景](../game-art-direction/references/first-scene.md)及选取依据 |
-| [03:38 World Building](https://www.youtube.com/watch?v=-0jN9buYPJE&t=218s) | 单景校准后扩到全城，复用资产，统一光影 | [目标与实拍](../game-lookdev-loop/references/world-building.md)、跨区转身录像。分别比较实机前后变化与目标差距 |
-| [05:24 Viewmodels](https://www.youtube.com/watch?v=-0jN9buYPJE&t=324s) | 从游戏截图选手持造型，解决手部解剖再适配衣袖 | [同视野手、袖、工具](../game-character/SKILL.md#first-person-actions)在不同光照下的对照 |
-| [06:34 Animations](https://www.youtube.com/watch?v=-0jN9buYPJE&t=394s) | 多角度研究动作，用实机角色摆首尾姿，需要合成参考时[渲染首尾帧、交给用户网页生成并收回原片](../game-character/references/motion-transfer.md#网页生成与回传)，回游戏调整镜头 | [动作还原](../game-character/references/motion-transfer.md)后横移、接触、取消和恢复控制的连续录像，附对应输入 |
-| [08:59 NPCs](https://www.youtube.com/watch?v=-0jN9buYPJE&t=539s) | 做阵容差异，复用并混合动作 | [阵容辨识](../game-character/SKILL.md#npc-ensembles)、[实际加载的角色](../game-character/references/rig-weights-and-motion.md#5-runtime-motion-checks)同框及走、停、转身、交谈近景 |
-| [09:44 Sound Design](https://www.youtube.com/watch?v=-0jN9buYPJE&t=584s) | 组合不同来源并听游戏里的效果 | [同一路线有声回放](../game-audit/references/sound-design.md)，注明可听事件和有意留白 |
-| [10:46 UI](https://www.youtube.com/watch?v=-0jN9buYPJE&t=646s) | 实拍上选稿，接入动态数据 | [切换前后](../ui-workbench/references/game-scenarios.md)的选择、实际持物和提示，含返回操作 |
-| [12:00 Quests](https://www.youtube.com/watch?v=-0jN9buYPJE&t=720s) | 面对人物接任务，结合表演、口型和追问 | [同档分支](../game-audit/references/audio-dialogue.md#stage-a-quest)、打断与回访。文字、配音、口型分开判定 |
+| [02:17 Game Idea](https://www.youtube.com/watch?v=-0jN9buYPJE&t=137s) | 与 Agent 来回筛选题材，拆取不同作品的视角与体验 | [同起点对照](#从参考选玩法)中两种操作的后果和反例 |
+| [02:46 Concept Art](https://www.youtube.com/watch?v=-0jN9buYPJE&t=166s) | 用 Higgsfield 的 Nano Banana Pro 出多稿，选能当实际游戏截图的码头视图 | [同机位首景](../game-art-direction/references/first-scene.md)及选取依据 |
+| [03:38 World Building](https://www.youtube.com/watch?v=-0jN9buYPJE&t=218s) | UE 同机位先忽略 NPC，左右对照。Blender 全图白模多角度出图，分机位共建具名资产库，最后调整光雾 | [目标与实拍](../game-lookdev-loop/references/world-building.md)、跨区转身录像。分别比较实机前后变化与目标差距 |
+| [05:24 Viewmodels](https://www.youtube.com/watch?v=-0jN9buYPJE&t=324s) | 实机截图选手持稿。首次手型失败后，[05:59](https://www.youtube.com/watch?v=-0jN9buYPJE&t=359s) 转用 Humanoit 绑定人体取手，再装衣袖 | [骨架来源与裸手握姿](../game-character/SKILL.md#body-and-hand-shots)、同视野手袖工具的光照对照 |
+| [06:34 Animations](https://www.youtube.com/watch?v=-0jN9buYPJE&t=394s) | 旋转三维参考研究节奏，调整动作并加横移 IK。另一个动作在 Blender 摆首尾帧，用 Kling 4.5 生成参考，回游戏修镜头。冲刺复用翻转动作 | [动作还原](../game-character/references/motion-transfer.md)后横移、接触、取消和恢复控制的连续录像，附对应输入 |
+| [08:59 NPCs](https://www.youtube.com/watch?v=-0jN9buYPJE&t=539s) | 人物参考稿 → Humanoit 体型、发型和服装变体 → Mixamo 现成动作混合 | [阵容辨识](../game-character/SKILL.md#npc-ensembles)、[实际加载的角色](../game-character/references/rig-weights-and-motion.md#5-runtime-motion-checks)同框及走、停、转身、交谈近景 |
+| [09:44 Sound Design](https://www.youtube.com/watch?v=-0jN9buYPJE&t=584s) | 音乐、音效、TTS 分别选源，再配网络授权音效 | [同一路线有声回放](../game-audit/references/sound-design.md)，注明可听事件和有意留白 |
+| [10:46 UI](https://www.youtube.com/watch?v=-0jN9buYPJE&t=646s) | 把实机截图交给 Nano Banana 出稿，选蜡心设计，重建动态 UI 和可旋转物品 | [切换前后](../ui-workbench/references/game-scenarios.md)的选择、实际持物和提示，含返回操作 |
+| [12:00 Quests](https://www.youtube.com/watch?v=-0jN9buYPJE&t=720s) | 小任务串起 NPC 对话、带口音的 TTS 和 Humanoit 口型同步 | [同档分支](../game-audit/references/audio-dialogue.md#stage-a-quest)、打断与回访。文字、配音、口型分开判定 |
 
 ## 实测回执
 
