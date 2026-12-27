@@ -39,6 +39,7 @@ See the [Chaz M and Leo source audit](docs/research/chazm-leo.md) for the origin
 | --- | --- |
 | [`ambitious`](skills/ambitious/SKILL.md) | Spend an hour reducing camera jitter. Keep the best verified build. |
 | [`antialgorithm`](skills/antialgorithm/SKILL.md) | Give me two ways to cross a flooded station with one hand crank. |
+| [`game-research`](skills/game-research/SKILL.md) | Trace a Pinterest reference to its photographer, build a moodboard, or compare how similar games teach a rule. |
 | [`game-art-direction`](skills/game-art-direction/SKILL.md) | Make the ticket booth the first thing players see in the fog. |
 | [`game-architecture`](skills/game-architecture/SKILL.md) | Check whether the player can pass the sofa with the door open. |
 | [`game-modeling`](skills/game-modeling/SKILL.md) | Verify that the suitcase lid pivots at the hinge after export. |

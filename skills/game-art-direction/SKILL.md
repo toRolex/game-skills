@@ -10,7 +10,7 @@ Start with one player action, camera and first focal point. Respect existing cho
 For open choices in layout, scene dressing or copy, apply [antialgorithm](../antialgorithm/SKILL.md) when available. Keep approved references, controls and legibility fixed.
 
 - Fix the intended emotion, quiet background, platform, renderer, controls, viewport, movement and frame budget. Mark assumptions. Reuse the project brief. Create `docs/DESIGN.md` only when requested or required.
-- To find visual references, use the [source guide](../game/references/discovery.md#去哪里找). Compare originals by the question they answer and keep viewing rights separate from reuse rights.
+- For image search, source tracing or a moodboard, use [game-research](../game-research/SKILL.md). Carry the selected references and exclusions into the visual study.
 - For photos, palettes and mixed light, [measure the reference](references/observations.md). Separate observations from possible mechanisms. Record provenance and permitted use. Exclude private references from distributed work.
 - When choosing a first playable scene or a look, use the [first-scene study](references/first-scene.md). Select the action before comparing visual treatments on a fixed route. Vary the visual mechanism beyond tint. Follow the agreed count and approval process. Test settled choices directly.
 - For a new world, prove one traversable view before scaling. With a map, derive each target from a player-height blockout preserving shared geometry. For implementation follow [world building](../game-lookdev-loop/references/world-building.md) if installed.
