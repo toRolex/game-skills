@@ -18,6 +18,21 @@ For multi-view assets, motion sequences, contact close-ups and effect timing, [g
 
 If you use pstack, you can ask `reframe` to explore the terminology first, then give the selected brief to `game` in a separate turn. `reframe` stops after rewriting. On its own, `game` looks up relevant terms while the design is open.
 
+## Update an installed copy
+
+Run these commands from a Git checkout of this repository. The source is committed HEAD. The first command is read-only. Use the second with the source commit previously installed in the game.
+
+```sh
+python3 scripts/sync-skills.py ../my-game
+python3 scripts/sync-skills.py ../my-game --stage-from BASE
+```
+
+The updater checks the receiving index against BASE, checks the patch against both the index and working files, then stages the shared changes only. Review the staged diff and record the new source commit in the receiving commit message. Keep project-specific rules in project instructions or separate skills. Reconcile committed customizations or upstream removals manually. Unrelated skills stay in place.
+
+Exit 0 means the shared files match. Exit 1 indicates an index mismatch or failure. Exit 2 means the index matches and working changes remain. Inspect every LOCAL path before accepting an update. A project can override the instructions the agent reads.
+
+See the [Chaz M and Leo source audit](docs/research/chazm-leo.md) for the original demonstrations and project-specific checks.
+
 ## Pick a skill
 
 | Skill | Example request |

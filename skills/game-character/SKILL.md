@@ -1,6 +1,6 @@
 ---
 name: game-character
-description: Create or verify characters, rigs, animation, viewmodels, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 网页生成动作参考、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
+description: Create or verify characters, rigs, animation, viewmodels, 片头、过场、预渲染人体与手部特写, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 网页生成动作参考、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
 ---
 
 # Game character
@@ -12,6 +12,14 @@ When gameplay animation needs generated motion reference or the user returns a c
 For footage, tracked 3D points, or a Blender control bake, follow [video tracking and motion transfer](references/motion-transfer.md). Map each tracked point to a movable control bone by hand and verify the saved action on the rig before testing in game.
 
 Own the rig, deforming clothing, animation, and contact timing. Rigid gear uses the model's local attachment transform and agreed socket and camera convention. Report a wrong pivot to the model owner instead of compensating in the rig.
+
+## Body and hand shots
+
+For realistic human parts in any camera, including a pre-rendered insert, follow [production before dispatch](../game/production.md#开工与扩量). Use the same character source across shots.
+
+1. Locate the approved body, hands, bind file, weights, actions and loaded variant. Report paths, finger controls and compatibility before assigning shots. Reuse the character or derive a close-up mesh from its rig. When unavailable, evaluate [Humanoit](https://github.com/azakhary/humanoit) or an equivalent licensed rig first. Check character data rights separately from tool code. Give a concrete style or technical reason and a matching camera test before substituting procedural anatomy.
+2. Prove one difficult grip on the bare rig with the actual prop. Check thumb opposition, wrist, deformation, sliding and penetration through approach, load and release from the intended and a second angle. Then fit sleeves or gloves and repeat. Share the verified rig, attachment and action IDs before splitting shots. Geometry proxies only establish framing.
+3. Study a rotatable reference for timing and arcs. Test lateral IK and transitions where movement drives the arms. For missing motion use [start and end poses](references/motion-transfer.md#网页生成与回传). Verify at speed after import or playback, including cuts and control return where applicable. If fingers still fail, compare rig, weights and grip against the failed take before adding surface detail.
 
 ## First-person actions
 
@@ -40,7 +48,7 @@ uv run --no-project --with 'pillow>=10.1' python "$S/align_turnaround.py" \
 
 Use `uv run --offline` with cached wheels or a project Python with Pillow. Inspect `hero_align_check.png` at full size. Matching height and aspect ratio do not prove consistent face, profile, hand count, or limb layout.
 
-When hands or body stay implausible, compare a compatible licensed base against sculpting, then fit original clothing and accessories. For unfamiliar gestures, pose first and last contact in Blender, study a permitted motion reference for timing and arcs, reconstruct intermediate poses in 3D, and verify contact from a second angle because single-view video leaves depth ambiguous. Test approach, grab, release, interruption, and return to player control in game. Reuse or blend licensed clips only after verifying them on the target rig.
+For unfamiliar gestures, pose first and last contact in Blender, study a permitted motion reference for timing and arcs, reconstruct intermediate poses in 3D, and verify contact from a second angle because single-view video leaves depth ambiguous. Test approach, grab, release, interruption, and return to player control in game. Reuse or blend licensed clips only after verifying them on the target rig.
 
 ## Rig and animate
 

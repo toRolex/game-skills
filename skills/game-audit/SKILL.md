@@ -18,6 +18,8 @@ Stop at evidence for diagnosis. If asked to fix a problem, diagnose first, then 
 
 ## Reference audit
 
+For a repeated defect, trace one failed sample through [source choice, pilot and handoff](../game/production.md#开工与扩量). Compare the actual loaded asset with the shared source and the dispatch brief. Report the earliest unsupported decision separately from visual scores.
+
 For time-critical guidance, compare when a cue becomes readable with the last effective input. In a requested playtest, try acting only on the visible cue after a plausible delay (e.g. 300 ms), vary the starting state and record late or misleading hints. A scripted reaction tests the available window. Human comprehension needs separate evidence.
 
 When asked whether production followed a method, use one row per relevant action or chapter. Judge three questions independently.
