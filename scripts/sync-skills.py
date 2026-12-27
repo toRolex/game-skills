@@ -18,7 +18,7 @@ def files(root, *args):
         if row:
             meta, path = row.decode().split("\t", 1)
             mode, kind, oid = meta.split()
-            result[path.removeprefix(".agents/")] = (mode, oid if kind == "blob" else kind)
+            result[path.split("/", 1)[1] if path.startswith(".agents/") else path] = (mode, oid if kind == "blob" else kind)
     return result
 
 
