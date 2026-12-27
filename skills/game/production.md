@@ -17,7 +17,7 @@
 | [02:46 Concept Art](https://www.youtube.com/watch?v=-0jN9buYPJE&t=166s) | 从想玩的画面中选一个能落地的首景 | [同机位首景](../game-art-direction/references/first-scene.md)及选取依据 |
 | [03:38 World Building](https://www.youtube.com/watch?v=-0jN9buYPJE&t=218s) | 单景校准后扩到全城，复用资产，统一光影 | [目标与实拍](../game-lookdev-loop/references/world-building.md)、跨区转身录像。分别比较实机前后变化与目标差距 |
 | [05:24 Viewmodels](https://www.youtube.com/watch?v=-0jN9buYPJE&t=324s) | 从游戏截图选手持造型，解决手部解剖再适配衣袖 | [同视野手、袖、工具](../game-character/SKILL.md#first-person-actions)在不同光照下的对照 |
-| [06:34 Animations](https://www.youtube.com/watch?v=-0jN9buYPJE&t=394s) | 多角度研究动作，定首尾姿和动态参考，回游戏调整镜头 | [动作还原](../game-character/references/motion-transfer.md)后横移、接触、取消和恢复控制的连续录像，附对应输入 |
+| [06:34 Animations](https://www.youtube.com/watch?v=-0jN9buYPJE&t=394s) | 多角度研究动作，用实机角色摆首尾姿，需要合成参考时[渲染首尾帧、交给用户网页生成并收回原片](../game-character/references/motion-transfer.md#网页生成与回传)，回游戏调整镜头 | [动作还原](../game-character/references/motion-transfer.md)后横移、接触、取消和恢复控制的连续录像，附对应输入 |
 | [08:59 NPCs](https://www.youtube.com/watch?v=-0jN9buYPJE&t=539s) | 做阵容差异，复用并混合动作 | [阵容辨识](../game-character/SKILL.md#npc-ensembles)、[实际加载的角色](../game-character/references/rig-weights-and-motion.md#5-runtime-motion-checks)同框及走、停、转身、交谈近景 |
 | [09:44 Sound Design](https://www.youtube.com/watch?v=-0jN9buYPJE&t=584s) | 组合不同来源并听游戏里的效果 | [同一路线有声回放](../game-audit/references/sound-design.md)，注明可听事件和有意留白 |
 | [10:46 UI](https://www.youtube.com/watch?v=-0jN9buYPJE&t=646s) | 实拍上选稿，接入动态数据 | [切换前后](../ui-workbench/references/game-scenarios.md)的选择、实际持物和提示，含返回操作 |

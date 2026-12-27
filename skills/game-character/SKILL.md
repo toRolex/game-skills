@@ -1,11 +1,13 @@
 ---
 name: game-character
-description: Create or verify characters, rigs, animation, viewmodels, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 从动作视频提取轨迹 or baking tracked targets onto Blender controls.
+description: Create or verify characters, rigs, animation, viewmodels, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 网页生成动作参考、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
 ---
 
 # Game character
 
 Check the existing rig, clips, and project conventions first. Identify stage, body plan, camera, scale, bind pose, skeleton, target engine, and budgets. Keep advice-only requests read-only in chat. Audit existing rigs from their original bind and animation data.
+
+When gameplay animation needs generated motion reference or the user returns a clip, follow [网页生成与回传](references/motion-transfer.md#网页生成与回传). Prepare the actual game renders, uploads, prompts and settings for the user. Resume from the returned footage.
 
 For footage, tracked 3D points, or a Blender control bake, follow [video tracking and motion transfer](references/motion-transfer.md). Map each tracked point to a movable control bone by hand and verify the saved action on the rig before testing in game.
 

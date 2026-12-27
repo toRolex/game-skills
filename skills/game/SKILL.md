@@ -17,6 +17,7 @@ description: 游戏开发总入口。从参考影像探索玩法、制作或验�
 | 确定画风、首景选稿 | [game-art-direction](../game-art-direction/SKILL.md) |
 | 空间布局、通行 | [game-architecture](../game-architecture/SKILL.md) |
 | 资产、模型、枢轴 | [game-modeling](../game-modeling/SKILL.md) |
+| 需要网页生成视频或收到回传视频 | [game-character](../game-character/SKILL.md) 的[网页生成与回传](../game-character/references/motion-transfer.md#网页生成与回传) |
 | 第一人称手持、拿放、NPC 阵容、动作和表演 | [game-character](../game-character/SKILL.md) |
 | HUD、菜单、游戏内设备、交互样稿 | [ui-workbench](../ui-workbench/SKILL.md) |
 | 声音、拟音、配音和混音 | [game-audit](../game-audit/SKILL.md) 的[声音制作](../game-audit/references/sound-design.md) |
