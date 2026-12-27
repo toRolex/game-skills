@@ -1,12 +1,13 @@
 ---
 name: game-audit
-description: Audit gameplay against references and skill instructions, diagnose player complaints or missing physical interactions, design and mix game audio (拟音、环境声、配音、声音设计), or wire NPC dialogue, subtitles and quest outcomes. Use lookdev for a known visual mismatch.
+description: Compare pitches, plan playtests, interpret player feedback, audit gameplay against references and skill instructions, diagnose player complaints or missing physical interactions, design and mix game audio (拟音、环境声、配音、声音设计), or wire NPC dialogue, subtitles and quest outcomes. Use lookdev for a known visual mismatch.
 ---
 
 # Game audit
 
 For diagnosis and audits use only code, existing logs and evidence. During these read-only tasks do not build, launch, edit product files or touch saves. For requested production or fixes, use the relevant workflow below and verify the result in play. Check project rules, goals, design, play guide, tests and active build settings. Separate default play from debug, disabled and abandoned paths.
 
+- For pitch scoring, independent review, owner playtests or choosing an improvement loop, use [review and playtest](references/playtest.md). Keep human observations separate from measured behavior.
 - For sound design, sourcing, voice production or mixing, follow [sound design](references/sound-design.md). For dialogue logic, subtitles, interruptions or quest outcomes use [encounters](references/audio-dialogue.md). Combine them for voiced encounters. Standalone sounds need no quest manifest.
 - For a question or symptom, narrow the [candidate mechanisms](references/symptoms.md) with the [vocabulary checks](references/vocabulary.md). Trace inputs and state changes. Rank causes with file and line, a disproof condition and a targeted test. Answer in chat unless asked for a report.
 - For a full audit, cover every vocabulary section. With `--sections`, use only the named headings. Follow the [audit brief](references/auditor-brief.md) sequentially or split independent tracks when delegation is authorized.
