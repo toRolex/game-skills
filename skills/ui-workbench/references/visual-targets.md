@@ -10,7 +10,7 @@
 
 **Playable comparison.** Translate each direction into editable type, spacing, iconography, materials and behavior. Use the same data and scenario in every [playable option](../SKILL.md#build-the-comparison). Keep generated previews and private labels out of the playable blind package. A candidate must survive a change of value, focus and feedback before it can win an interaction trial. Keep mappings private until [review](../SKILL.md#blind-review) ends.
 
-For an interactive map, change the selection to a different location, the same location and no destination. Check every meaningful mark, including circles baked into map artwork. Remove stale markings from the background and draw them from the active state.
+Before scoring an interactive map prototype, switch destinations, reselect the active destination and check the empty state. Repeat in the game after integration. Check every meaningful mark, including circles baked into map artwork. Remove stale markings from the background and draw them from the active state.
 
 ## Rebuild and compare in engine
 

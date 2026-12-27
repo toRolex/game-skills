@@ -3,7 +3,7 @@ name: game
 description: 游戏制作、过场动画、局部特写、返修和派工总入口。从参考影像探索玩法、制作或验收整款游戏，以及场景、角色、声音、界面和 Three.js 离线交付。
 ---
 
-从玩家的起点、动作和可感知的结果选下面的技能，打开相关 SKILL.md。咨询只答，排期不执行，样稿独立于正式游戏。沿用项目的模型、费用、素材授权和既定设计。
+先说清玩家从什么状态开始、做什么、何时能看出结果，再打开相关技能。咨询只答，排期不执行，样稿独立于正式游戏。沿用项目的模型、费用、素材授权和既定设计。
 
 制作或返修先走[开工与扩量](production.md#开工与扩量)，局部任务只检查受影响的资产与行为。按画面里实际出现的对象选技能。片头、预渲染或第三人称镜头里只露一只手，也先走 [人物与手部](../game-character/SKILL.md#body-and-hand-shots)。先报已有资产和复用决定，再派工。样片未通过前只做独立准备。
 
@@ -22,12 +22,12 @@ description: 游戏制作、过场动画、局部特写、返修和派工总入�
 | 空间布局、通行 | [game-architecture](../game-architecture/SKILL.md) |
 | 资产、模型、枢轴 | [game-modeling](../game-modeling/SKILL.md) |
 | 需要网页生成视频或收到回传视频 | [game-character](../game-character/SKILL.md) 的[网页生成与回传](../game-character/references/motion-transfer.md#网页生成与回传) |
-| 第一人称手持、拿放、NPC 阵容、动作和表演 | [game-character](../game-character/SKILL.md) |
-| HUD、菜单、游戏内设备、交互样稿 | [ui-workbench](../ui-workbench/SKILL.md) |
-| 声音、拟音、配音和混音 | [game-audit](../game-audit/SKILL.md) 的[声音制作](../game-audit/references/sound-design.md) |
-| 玩法、对白、任务、核对参考流程 | [game-audit](../game-audit/SKILL.md) |
+| 第一人称手持、拿放、日常交互、NPC 阵容、动作和表演 | [game-character](../game-character/SKILL.md)。操作场景物件时联查模型枢轴、手部接触、物件归属、声音和界面 |
+| HUD、菜单、游戏内设备、交互样稿 | [ui-workbench](../ui-workbench/SKILL.md)。视觉待定时用实机底图选稿，定稿后接入真实数据和操作 |
+| 声音设计、环境声、拟音、配音和混音 | [game-audit](../game-audit/SKILL.md) 的[声音制作](../game-audit/references/sound-design.md)，从声源试听到实机回放 |
+| 玩法、对白、任务、核对参考流程、排查只有数值变化的交互 | [game-audit](../game-audit/SKILL.md) |
 | 多视角资产、动作序列、接触细节、特效生命周期 | [自动生成检查图](../game-lookdev-loop/references/review-sheets.md)，对照原始回放核查 |
 | 按目标打磨画面与帧耗 | [game-lookdev-loop](../game-lookdev-loop/SKILL.md) |
 | 明确要求按清单批量实施 | [game-craft-sweep](../game-craft-sweep/SKILL.md) |
 
-跨环节用同一段实机回放核对接触、状态提交、声画反馈与取消恢复。交付按[实测回执](production.md#实测回执)给出证据。到期保留最佳已验版本，注明缺项。只在用户要求或项目约定时写文档。缺技能时说明缺项并继续可做的部分。
+项目有专用验收技能时，按项目指引选对构建、存档和测试路线。跨环节用同一段实机回放核对接触、状态提交、声画反馈与取消恢复。交付按[实测回执](production.md#实测回执)给出证据。到期保留最佳已验版本，注明缺项。只在用户要求或项目约定时写文档。缺技能时说明缺项并继续可做的部分。
