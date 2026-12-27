@@ -1,5 +1,9 @@
 # Select an asset before modeling it
 
+If procedural anatomy fails at the closest required view, compare a licensed skinned base on that same pose, joint stress and frame cost. Retain the better verified approach.
+
+For authorized external jobs record the input fingerprint, settings and pending submission before sending. Save the returned job ID and output hash. After interruption reconcile unknown submissions before retrying, resume accepted jobs at download and quarantine stale results. Check mesh, rig and retargeted motion in order before funding dependent work.
+
 Check the project browser or manifest first. Inspect candidates at the closest gameplay distance, including the back side and moving states. Search aliases, material variants, and modular kits before adding a near-duplicate, preferring a variant of a compatible master.
 
 | Situation | First choice | Reject if |
@@ -10,6 +14,8 @@ Check the project browser or manifest first. Inspect candidates at the closest g
 | Hands, bodies, complex motion | Use an authorized base or clip and test real joint and grip contact | Retargeting breaks contact or rights disallow shipping |
 
 ## Local thumbnail catalog
+
+Separate modeling references from shipping images. For references check full silhouettes and contacts. For sprites inspect actual alpha over light and dark backgrounds at game size. Tile textures 2×2 under rotating side light and verify color, normals and relief agree before making variants.
 
 Use the project's catalog if it covers these needs. Otherwise run [asset_index.py](../scripts/asset_index.py) from the project root. For read-only requests, search the existing index or inspect files directly.
 

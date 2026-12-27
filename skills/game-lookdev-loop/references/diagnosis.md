@@ -4,6 +4,8 @@ Reproduce on the affected rendering path with matched projection, display transf
 
 ## Symptom isolation
 
+For black frames confirm the loaded build and requests, canvas dimensions, overlay visibility, live context and advancing draws. Check a plain clear, unlit subject, camera and clipping, then restore passes in order. Inspect float targets for NaN or infinity before bloom or tone mapping. For intermittent occlusion compare visible subject ID pixels with and without the suspected layer at the same tick, excluding HUD. A zero baseline means the test cannot measure visibility.
+
 | Symptom | Discriminating test | Repair and verify |
 | --- | --- | --- |
 | Floating feet, props, or razor edges | Inspect wireframe, depth, and contact planes. Rotate the key light to separate geometric gaps, shadow bias, and missing indirect occlusion. | Fix scale, pivot, pose, or collision. Add silhouette thickness or bevels. Tune bias and cascades, and check near and far self-shadowing. |

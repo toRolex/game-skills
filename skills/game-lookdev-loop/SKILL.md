@@ -1,6 +1,6 @@
 ---
 name: game-lookdev-loop
-description: Build a playable 3D world from reference views, scale one scene to a district, or diagnose and polish an existing 3D game's lighting, materials, and shaders against real references. Use for 街道太假、像样板间、照着目标图做、转身就穿帮, cinematic lookdev, shimmer, matched screenshot reports, and visual regressions in motion.
+description: Build a playable 3D world from reference views, scale one scene to a district, or diagnose and polish an existing 3D game's lighting, materials, and shaders against real references. Use for 街道太假、像样板间、照着目标图做、转身就穿帮, cinematic lookdev, shimmer, matched screenshot reports, asset turnarounds, motion and contact sheets, VFX timing, and visual regressions in motion.
 ---
 
 # Game lookdev loop
@@ -12,6 +12,8 @@ Consultations use existing evidence and leave files untouched. Audits stop after
 For a new playable environment, multi-view build or district expansion, follow [world building](references/world-building.md) through the merged lighting pass. For a local fix, stay with the affected views below.
 
 ## Lock the comparison
+
+For assets, motion, contact details or effect timing, generate [visual review sheets](references/review-sheets.md) from matched renders or a frozen replay. Fix the main light for the first comparison. Before adding variants, check a grayscale thumbnail without bloom and turn past the object at low quality. Distinguish hazards and pickups by silhouette or movement. Include the same short moving segment in blind comparisons.
 
 Capture the defect and a regression view. Cover 2–4 lighting states for a broad pass. Save untouched baseline, build ID, inputs and timing trace. Use the game's replay path. Lock camera pose, projection, FOV axis, viewport, resolution scale, quality, weather, clock, seed, tick, HUD and exposure history. Replay the same transition for auto-exposure.
 

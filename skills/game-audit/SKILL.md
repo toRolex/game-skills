@@ -18,6 +18,8 @@ Stop at evidence for diagnosis. If asked to fix a problem, diagnose first, then 
 
 ## Reference audit
 
+For time-critical guidance, compare when a cue becomes readable with the last effective input. In a requested playtest, try acting only on the visible cue after a plausible delay (e.g. 300 ms), vary the starting state and record late or misleading hints. A scripted reaction tests the available window. Human comprehension needs separate evidence.
+
 When asked whether production followed a method, use one row per relevant action or chapter. Judge three questions independently.
 
 1. Does the skill cover the reference? Cite the source moment and the instruction that should trigger. Separate demonstrated methods from project additions.

@@ -39,6 +39,8 @@ Work in a versioned `.blend` or reproducible script and inspect the saved source
 
 ## Reopen and prove the delivery
 
+For multiple angles generate an [asset sheet](../game-lookdev-loop/references/review-sheets.md) from the exported GLB or matched runtime renders. Keep moving contact checks separate.
+
 Run [file, Blender, and engine checks](references/delivery.md) on the delivered GLB bytes, or use the native importer for other formats. Inspect full frames, close details, and every requested motion in the target engine. Fix failures at the source, re-export, and rerun affected checks with the original reference, camera, and limits fixed.
 
 Hand off the assets, measured results, and paths to matched views, reports, and engine captures. List inferred details, residual differences, and untested stages. Keep file validation, Blender round trip, and engine verification separate.

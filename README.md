@@ -14,6 +14,8 @@ In Antigravity, type `/game`. In Codex, type `$game`. In other agents, select `g
 
 For a full game, follow the [production guide](skills/game/production.md) from the first player choice through a replay of the delivered build. For Three.js, procedural scenes, shaders or a standalone HTML file, see [browser games](skills/game/browser-game.md) and the [offline replay helper](skills/game/scripts/check-offline.mjs).
 
+For multi-view assets, motion sequences, contact close-ups and effect timing, [generate review sheets](skills/game-lookdev-loop/references/review-sheets.md) from a GLB, stills or a video. Each PNG comes with a JSON record of the inputs and potential capture problems.
+
 If you use pstack, you can ask `reframe` to explore the terminology first, then give the selected brief to `game` in a separate turn. `reframe` stops after rewriting. On its own, `game` looks up relevant terms while the design is open.
 
 ## Pick a skill
@@ -38,5 +40,6 @@ For a read-only lookup, use the [audit vocabulary](skills/game-audit/references/
 - [Ziwen's z-stack](https://github.com/duolahypercho/z-stack/tree/cee3a0ad6a46f6d26bdca74e11db9e72d2b56366/plugins/z-stack/skills) supplied the trial and audit workflows. Its scene, street, prop, character, and UI skills informed the production tools. [Ziwen’s audit vocabulary](https://x.com/ziwenxu_/status/2129076297951322265) cites [Poteto on learning new words](https://x.com/poteto/status/2128224903812006072). [Ziwen’s second list](https://x.com/ziwenxu_/status/2132028116604178724) inspired the craft sweep.
 - [mankidev's antialgorithm](https://github.com/mankidev/antialgorithm) supplied the creative prompts and tools.
 - [chazm](https://x.com/chazm_ball/status/2134099668636160373) inspired the scene comparisons and independent scoring. His [production video](https://www.youtube.com/watch?v=-0jN9buYPJE) informed the nine stages in the guide. [Leo](https://x.com/Leo_Elory/status/2134772387082010894) inspired the time limits for focused experiments.
+- [Leo’s process images](https://x.com/Leo_Elory/status/2136960626761126137) inspired the review sheets. The implementation is original to this project. See the [ten-skill comparison](docs/research/threejs-skills.md) of Majid Manzarpour’s Three.js workflows and the [source study](docs/research/snow-and-surf.md) of SignalShinobi’s Powder Line and ammosu’s surf game. These are independent projects.
 
 The adapted skills include the original MIT notices for [z-stack](skills/ambitious/LICENSE) and [antialgorithm](skills/antialgorithm/LICENSE).

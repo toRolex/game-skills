@@ -21,6 +21,7 @@ description: 游戏开发总入口。从参考影像探索玩法、制作或验�
 | HUD、菜单、游戏内设备、交互样稿 | [ui-workbench](../ui-workbench/SKILL.md) |
 | 声音、拟音、配音和混音 | [game-audit](../game-audit/SKILL.md) 的[声音制作](../game-audit/references/sound-design.md) |
 | 玩法、对白、任务、核对参考流程 | [game-audit](../game-audit/SKILL.md) |
+| 多视角资产、动作序列、接触细节、特效生命周期 | [自动生成检查图](../game-lookdev-loop/references/review-sheets.md)，对照原始回放核查 |
 | 按目标打磨画面与帧耗 | [game-lookdev-loop](../game-lookdev-loop/SKILL.md) |
 | 明确要求按清单批量实施 | [game-craft-sweep](../game-craft-sweep/SKILL.md) |
 

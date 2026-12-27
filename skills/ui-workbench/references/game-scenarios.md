@@ -36,6 +36,8 @@ In browser prototypes, keep one enabled button per shortcut in the active layer,
 
 ## In-game checks
 
+On the narrowest supported screen, cross a digit boundary such as 99 → 100 and confirm nearby targets stay put. Drag through empty HUD space to steer, then open a modal and verify the same gesture cannot reach gameplay. Cancel a pointer mid-drag and resume with no held action.
+
 1. Load the same checkpoint and camera in a local build. Repeat success, cancel, interruption, and re-entry with real bindings. After closing the overlay, verify gameplay state, cursor capture, camera movement, pause, audio, and time progression match project rules.
 2. Inspect the busiest scene in motion at supported aspect ratios, UI scales, and safe areas against bright and dark backgrounds, including long localized lines and subtitles. Check for occlusion, clipping, unstable world markers, and prompts disappearing too fast to act.
 3. Capture a matched before/after pair plus a short sequence for timing-sensitive transitions. Record build, viewport, scale, device, action sequence, and observed result. Check frame budget if the UI updates during play, and list missing engine, device, or player evidence explicitly.

@@ -26,6 +26,8 @@ Trim unintended silence and clicks without erasing attacks or tails. Match perce
 
 ## Connect the cue to play
 
+Tie one-shots to committed event IDs. Delay a frame across the commit, cancel just before it, pause just after it, then seek and restart. Expect one confirmation for a real commit, none for cancellation or scrubbing, and one active loop on return. Check mute across all groups.
+
 Bind the cue to its owning event or object. Choose listener-relative or world-space playback deliberately. Tune distance falloff, occlusion, room transitions and reverb on the listener path. Check near, far, behind a barrier and facing away. Limit simultaneous voices and set priorities so repeated low-value sounds cannot steal a critical cue. Test stopping, destroying and reloading the source.
 
 Route through existing volume controls. Set the most important cue first, bring up competing layers and mute them individually to locate masking. Adjust timing, spectrum or ducking at the offending source and check recovery. Test the busiest allowed combination, then listen quietly and in mono where supported. Compare the imported or streamed asset with the master for codec delay, clipped tails, loop seams and first-use latency. Check actual playback on the target platform, including audio unlock and resume where relevant.

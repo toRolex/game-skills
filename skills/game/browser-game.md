@@ -4,6 +4,12 @@ Use the sections that fit the request. Keep the project's engine, dependencies a
 
 ## Prove the game in the browser
 
+Before capture, list the required build, seed, viewport, input, expected state and visible consequence for each case. Match the loaded build and recorded state to the picture. Separate missing cases from failures. Check the actual deployment subpath and keep debug controls out of the release.
+
+For repeatable shots expose a test-only clock, seeded reset, input replay and independent camera. Step to an integer tick, render, freeze and report the actual tick. Compare [matched views and event frames](../game-lookdev-loop/references/review-sheets.md) around the reported second, then replay with normal controls. Directly setting a win state only tests its presentation.
+
+Use a trigger for a simple pickup. For moving bodies give one system ownership of position and contact events. Step physics at a fixed interval, bound catch-up and interpolate display poses. Sweep or use continuous collision detection for fast, small objects. Cross a thin barrier at maximum speed, graze it, stay inside a trigger, then retry. Verify each intended consequence happens exactly once.
+
 - Choose a short route with a decision, a visible consequence and a reset. Run it on the intended renderer before expanding the world. Bind keyboard, pointer and touch to the same actions. Keep simulation state independent of scene objects so a quality switch cannot reset a puzzle.
 - Give each pointer a job until release or cancellation. Clear held input on blur, lost capture and pause. Resume from the current clock without simulating the hidden interval. Test walking while turning, letting go over a button, rotating mid-gesture and interrupting an action. Start audio from a player gesture and check actual playback.
 - In Three.js update the camera projection after resizing. Match the drawing buffer to the quality budget and send its physical dimensions to screen-space passes. Match hit tests to the canvas's CSS bounds. Recheck framing, controls and legibility at both aspect extremes.
@@ -19,6 +25,10 @@ Start with the [shared blockout](../game-lookdev-loop/references/world-building.
 4. Compare a close approach, turn, cell crossing and distant silhouette with fixed seed and camera. Check for a pile at the origin, missing backs, synchronized motion, popping and blocked turns. Record frame cost on the actual device before accepting denser dressing.
 
 ## Build and debug a custom shader
+
+For a changing slope or wave, share the height function or lookup table, coordinates, time and interpolation between simulation and rendering. For overhangs also track the surface parameter or branch. Compare board contacts against displaced vertices across tile boundaries and quality changes. Store local height offsets when half precision loses small variations at distance.
+
+Pan at the lowest supported resolution. Attenuate subpixel detail using the projected footprint, isolate shadow sampling noise and compare edge filtering with post-processing off and on. Measure on the target before changing resolution dynamically. Add hysteresis and recheck every screen-space pass after each resize.
 
 - Pick a reference cue and its failure view. For water, compare above, across and below the surface while turning. Keep a material bypass and capture the same frame with the effect off.
 - Use the existing material when its lighting fits. For a WebGL ShaderMaterial, name the coordinate space of every varying. Pass world position through the instance transform before modelMatrix. Drive time from simulation, clamp or reset discontinuities and update resolution on resize. Inspect UV, normals, depth and masks separately as false colors before mixing layers.
