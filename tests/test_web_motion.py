@@ -247,13 +247,25 @@ class WebMotionTest(unittest.TestCase):
         self.command("generate", "--prompt", "move", success=False)
         self.assertEqual([c[1] for c in self.calls], ["/v1/videos"])
 
+    def test_ambiguous_legacy_ids_stop_before_network_access(self):
+        self.service()
+        self.job.mkdir()
+        (self.job / "resume.txt").write_text("old notes")
+        (self.job / "take.mp4.one-job").write_text("job_1")
+        (self.job / "take.mp4.two-job").write_text("job_2")
+        for flags in ([], ["--replay"]):
+            self.command("resume", *flags, success=False)
+            self.assertEqual(self.calls, [])
+            self.assertFalse((self.job / "takes").exists())
+
     def test_old_pending_job_only_retrieves_and_never_submits(self):
         self.service()
         self.job.mkdir()
         (self.job / "resume.txt").write_text("old notes")
         (self.job / "take.mp4.old-job").write_text("job_1")
         self.command("resume")
-        self.assertEqual([c[0] for c in self.calls], ["GET", "GET", "DELETE"])
+        self.assertEqual([(method, path) for method, path, _, _ in self.calls], [
+            ("GET", "/v1/videos/job_1"), ("GET", "/v1/videos/job_1/content"), ("DELETE", "/v1/videos/job_1")])
         self.assertTrue((self.job / "takes/take-01/source.mp4").is_file())
 
     def test_legacy_download_without_config(self):

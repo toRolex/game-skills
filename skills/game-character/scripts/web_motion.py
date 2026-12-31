@@ -85,7 +85,6 @@ class VideoAPI:
             raise ValueError("Invalid video API key")
 
     def error_message(self, response, payload, token):
-        # Only display short structured diagnostics. Never fall back to raw response bodies.
         try:
             message = json.loads(response.read(4096))["error"]["message"]
         except (KeyError, TypeError, ValueError):
@@ -101,7 +100,7 @@ class VideoAPI:
         return " " + " ".join(message.split())[:240]
 
     def request(self, method, route, payload=None, *, token=None, output=None):
-        # Only the private user config chooses the origin. http.client never follows redirects.
+        # http.client never follows redirects.
         headers = {"Authorization": "Bearer " + self.key}
         body = None
         if payload is not None:
@@ -153,7 +152,6 @@ def submission(root, api, replay=False):
     if refs:
         body["reference_images"] = [frame_uri(path) for path in refs]
     token = (root / "idempotency-key").read_text()
-    # Bind replay to the original endpoint, account, key and exact archived inputs.
     request = json.dumps([api.base.geturl(), token, body], ensure_ascii=False, allow_nan=False).encode()
     signature = hmac.digest(api.key.encode(), request, "sha256").hex()
     record = root / "request-signature"
@@ -220,8 +218,11 @@ def resume(job, api=None, *, replay=False):
         return receive(job, job / "take.mp4")
     identity = job / "video-id"
     if not identity.exists():
-        # Older clients left the task ID in a sidecar next to the intended output.
-        identity = next(job.glob("take.mp4.*-job"), identity)
+        legacy_ids = list(job.glob("take.mp4.*-job"))
+        if len(legacy_ids) > 1:
+            raise ValueError("Multiple legacy job IDs. Identify the original job before resuming.")
+        if legacy_ids:
+            identity = legacy_ids[0]
     video_id = identity.read_text().strip() if identity.is_file() and not identity.is_symlink() else ""
     if replay and not identity.exists() and not identity.is_symlink():
         api = VideoAPI()
@@ -293,7 +294,7 @@ def main():
     start.add_argument("--first", type=Path)
     start.add_argument("--last", type=Path)
     start.add_argument("--ref", action="append", type=Path, default=[], help="reference image, repeat in pin order")
-    start.add_argument("--keep-remote", action="store_true", help="keep the result for extend_from")
+    start.add_argument("--keep-remote", action="store_true", help="retain the remote clip for extend_from instead of deleting after download")
     start.add_argument("--model")
     start.add_argument("--prompt")
     start.add_argument("--size")

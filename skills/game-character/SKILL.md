@@ -7,8 +7,6 @@ description: Create or verify characters, rigs, animation, viewmodels, 片头、
 
 Check the existing rig, clips, and project conventions first. Identify stage, body plan, camera, scale, bind pose, skeleton, target engine, and budgets. Keep advice-only requests read-only in chat. Audit existing rigs from their original bind and animation data.
 
-For [motion references](references/motion-transfer.md#动作参考), reuse suitable footage or resume an existing job first. For new shots, check the configured video API’s capabilities. Offer a web handoff when requested or unavailable.
-
 For footage, tracked 3D points, or a Blender control bake, follow [video tracking and motion transfer](references/motion-transfer.md). Map each tracked point to a movable control bone by hand and verify the saved action on the rig before testing in game.
 
 Own the rig, deforming clothing, animation, and contact timing. Rigid gear uses the model's local attachment transform and agreed socket and camera convention. Report a wrong pivot to the model owner instead of compensating in the rig.
@@ -19,7 +17,7 @@ For realistic human parts in any camera, including a pre-rendered insert, follow
 
 1. Locate the approved body, hands, bind file, weights, actions and loaded variant. Report paths, finger controls and compatibility before assigning shots. Reuse the character or derive a close-up mesh from its rig. When unavailable, evaluate [Humanoit](https://github.com/azakhary/humanoit) or an equivalent licensed rig first. Check character data rights separately from tool code. Give a concrete style or technical reason and a matching camera test before substituting procedural anatomy.
 2. Prove one difficult grip on the bare rig with the actual prop. Check thumb opposition, wrist, deformation, sliding and penetration through approach, load and release from the intended and a second angle. Then fit sleeves or gloves and repeat. Share the verified rig, attachment and action IDs before splitting shots. Geometry proxies only establish framing.
-3. Study a rotatable reference for timing and arcs. Test lateral IK and transitions where movement drives the arms. For missing motion use [start and end poses](references/motion-transfer.md#动作参考). Verify at speed after import or playback, including cuts and control return where applicable. If fingers still fail, compare rig, weights and grip against the failed take before adding surface detail.
+3. Study a rotatable reference for timing and arcs. Test lateral IK and transitions where movement drives the arms. For missing motion use [motion references](references/motion-transfer.md#动作参考). Verify at speed after import or playback, including cuts and control return where applicable. If fingers still fail, compare rig, weights and grip against the failed take before adding surface detail.
 
 ## First-person actions
 
