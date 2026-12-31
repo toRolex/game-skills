@@ -1,13 +1,13 @@
 ---
 name: game-character
-description: Create or verify characters, rigs, animation, viewmodels, 片头、过场、预渲染人体与手部特写, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, H3 生成动作参考、网页交接、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
+description: Create or verify characters, rigs, animation, viewmodels, 片头、过场、预渲染人体与手部特写, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 生成动作参考、网页交接、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
 ---
 
 # Game character
 
 Check the existing rig, clips, and project conventions first. Identify stage, body plan, camera, scale, bind pose, skeleton, target engine, and budgets. Keep advice-only requests read-only in chat. Audit existing rigs from their original bind and animation data.
 
-For [motion references](references/motion-transfer.md#动作参考), reuse suitable footage or resume an existing job first. Use H3 for new shots by default. Follow the web handoff when requested or when the tool is unavailable.
+For [motion references](references/motion-transfer.md#动作参考), reuse suitable footage or resume an existing job first. For new shots, check the configured video API’s capabilities. Offer a web handoff when requested or unavailable.
 
 For footage, tracked 3D points, or a Blender control bake, follow [video tracking and motion transfer](references/motion-transfer.md). Map each tracked point to a movable control bone by hand and verify the saved action on the rig before testing in game.
 

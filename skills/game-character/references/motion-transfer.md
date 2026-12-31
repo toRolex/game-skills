@@ -2,33 +2,31 @@
 
 ## 动作参考
 
-先查已有素材和 `review/web-motion/` 下的任务。已有合用视频直接验片。收到用户回传时按画面、编号和 `resume.txt` 匹配原任务，继续[网页生成与回传](#网页生成与回传)。待取的 H3 任务用原目录续取。只有缺少合用参考时才新生成，默认用 H3。合成片仅供研究动作、节奏和接触，不能替代游戏动画或实机证据。
+先查已有素材和 `review/web-motion/` 下的任务。有合用片段直接验片，待取任务用原目录续取，用户回传时匹配[网页任务](#网页生成与回传)。合成片只供研究动作、节奏和接触，不能替代游戏动画或实机证据。
 
 ### 准备镜头
 
-用项目的角色、手模、衣袖、道具和场景摆出起止姿势。用 Blender 或引擎在同一锁定机位渲染两张同尺寸原始 PNG，保持 FOV、灯光和物件位置连续，叠图确认背景对齐，再检查左右手、握持与遮挡，去掉 HUD 和调试标记。缺资产先补齐或说明缺口。只发送获准用于生成的素材。
+研究具体交互时，用项目里的真实角色、手模、衣袖、道具和场景摆起止姿势。在 Blender 或引擎用同一锁定机位渲染，叠图检查背景、灯光、握持和遮挡，去掉 HUD。只发送获准使用的素材。探索动作可从首帧或纯文字开始。
 
-写好 `prompt`，说明哪只手把什么从哪里移到哪里，按秒写清预备、接触、发力、释放与停顿。要求固定镜头、单次连续动作、物体数量和背景稳定，排除切镜、变形、滑动和额外肢体。根据镜头取舍。把项目、场景与骨架路径、机位、帧号、接触事件、游戏内目标时间、验收标准和下一步写进本地 `notes`。游戏内节奏可与参考片不同。
+按镜头写 `prompt`。例如手部动作写明左右手、物体路径、预备、接触、发力、释放和停顿的时间，保持固定机位、单次连续动作与稳定背景。项目、场景、骨架、机位、帧号、游戏内目标时间、验收标准和下一步写进本地 `notes`。
 
-### H3 生成与续取
+### 生成与续取
 
-用户指定网页时直接走[网页交接](#网页生成与回传)。否则在游戏根目录用 `h3-motion --status` 检查服务。工具缺失或服务不可用时，未提交的新任务也可走网页交接。不自动调用第三方付费服务。每个动作和修订使用独立目录。由 Agent 填好上面的内容和变量。
+用户指定网页直接走[网页交接](#网页生成与回传)。否则 Agent 在游戏根目录查模型，按 `capabilities` 选择参数。无配置或服务不可用时，未提交的任务可交接网页。不自动调用第三方付费服务。
 
 ```sh
-S=.agents/skills/game-character/scripts
+S=.agents/skills/game-character/scripts/web_motion.py
 job="review/web-motion/$action_version"
-python3 "$S/web_motion.py" h3 "$job" \
-  --first "$first_png" --last "$last_png" --seconds 5 --preset balanced \
-  --prompt "$prompt" --notes "$notes"
+python3 -I "$S" models
+python3 -I "$S" generate "$job" --prompt "$prompt" --notes "$notes" \
+  --first "$first" --last "$last" --options "$options_json"
 ```
 
-H3 按首帧确定画幅。没有指定终点时可省略 `--last`。时长取 4 至 15 整秒，默认 `balanced` 四步，试拍用 `fast` 两步。指定种子时加 `--seed` 和整数。工具只向 `h3-motion` 传入渲染图、生成参数和标准输入中的提示词，保留本地 `resume.txt` 和输入副本，不打网页包。
+首尾图支持 PNG、JPEG、WebP。省略尾图可用单帧，纯文字省略两图。默认沿用首图尺寸，指定 `--size` 时保持比例。可用 `--seconds` 指定小数秒或 `--frames` 指定帧数。可选 `--options` 读取 JSON 文件或用 `-` 读标准输入，透传模型参数，显式命令参数优先。每次修订使用新目录。
 
-中断后先确认原进程已退出，保留原目录和 `take.mp4.h3-job`，只运行以下命令。它优先读取已入库或已下载的片段，否则用原输出位置续取。若提交状态不明，先核对原任务，避免另起生成或转交网页造成重复。
+中断后确认原进程退出，执行 `python3 -I "$S" resume "$job"`。它先查本地片段，再按原任务编号取回。没有编号时保留原目录和幂等键，先核实提交结果，避免重复生成。通过解码检查并入库后才清理远端副本。
 
-```sh
-python3 "$S/web_motion.py" resume "$job"
-```
+服务由用户目录的 `~/.config/game-skills/video.json` 配置，字段为 `base_url`（含 `/v1`）、`api_key_file`（绝对路径）和可选的 `model`。配置和密钥文件均用权限 `0600`，留在项目外。只把生成参数放进 `--options`。
 
 ### 网页生成与回传
 
@@ -39,7 +37,7 @@ python3 "$S/web_motion.py" resume "$job"
 ```sh
 S=.agents/skills/game-character/scripts
 job="review/web-motion/$action_version"
-python3 "$S/web_motion.py" pack "$job" \
+python3 -I "$S/web_motion.py" pack "$job" \
   --upload 首帧 "$first_png" --upload 尾帧 "$last_png" \
   --settings "$settings" --prompt "$prompt" --resume "$notes"
 ```
@@ -49,12 +47,12 @@ python3 "$S/web_motion.py" pack "$job" \
 回传时对照原任务的 `send/` 和 `resume.txt`，直接接收附件路径，可追加多个候选，不重新发包。
 
 ```sh
-python3 .agents/skills/game-character/scripts/web_motion.py receive "$job" "$video"
+python3 -I .agents/skills/game-character/scripts/web_motion.py receive "$job" "$video"
 ```
 
 ### 验片与接续
 
-H3 和网页回传共用 [web_motion.py](../scripts/web_motion.py) 的 ffprobe 解码计帧检查。`takes/take-*/` 保存原片和 `probe.json`，可解码只代表可读。对照原图看片头、片尾、接触前后和完整回放，核对实际时长、帧率、画幅、镜头漂移、切镜、手指和道具连续性。H3 的实测时长可能略长于请求，按解码帧定时。参考片可能带音轨，只取画面。把选段和理由写回 `resume.txt`。保留原件，按需剪裁、转恒定帧率或手动补姿。都不可用时指出失败时刻和修订内容，网页任务给修订后的完整包。
+服务生成和网页回传共用 [web_motion.py](../scripts/web_motion.py) 的 ffprobe 解码计帧检查。`takes/take-*/` 保存原片和 `probe.json`，可解码只代表可读。对照原图看片头、片尾、接触前后和完整回放，核对实际时长、帧率、画幅、镜头漂移、切镜、手指和道具连续性。按解码帧定时。参考片可能带音轨，只取画面。把选段和理由写回 `resume.txt`。保留原件，按需剪裁、转恒定帧率或手动补姿。都不可用时指出失败时刻和修订内容，网页任务给修订后的完整包。
 
 按下文跟踪或按节奏手摆三维关键帧，复核第二机位及实机中断和恢复控制。将完成情况或剩余阻塞写回同一记录。
 
