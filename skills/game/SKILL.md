@@ -17,14 +17,14 @@ description: 游戏制作、过场动画、局部特写、返修和派工总入�
 | --- | --- |
 | 比较方向、盲评打分、本人试玩、选择迭代方式 | [方案评审与本人试玩](../game-audit/references/playtest.md)，区分方案依据、实机证据和真人判断 |
 | 一句话做游戏、补充物件或事件、低干预制作、按试玩反馈只改一处 | 动手或派工前用[需求展开与自主制作](references/autonomous-play.md)，保留用户锁定项 |
-| 录制功能讲解、交付自主制作的可玩版本 | [实机回放与字幕](references/walkthrough.md)，与网页生成参考分开 |
+| 录制功能讲解、交付自主制作的可玩版本 | [实机回放与字幕](references/walkthrough.md)，与合成参考分开 |
 | 限时攻关、持续试验 | [ambitious](../ambitious/SKILL.md)，与制作技能合用 |
 | Three.js、浏览器里的程序化场景与自定义着色器、单 HTML 交付 | [浏览器游戏制作与验收](references/browser-game.md)，保留已有引擎 |
 | 从单景扩到整张地图、按机位分工 | 先读[世界搭建](../game-lookdev-loop/references/world-building.md)，再按下列分工合图 |
 | 确定画风、首景选稿 | [game-art-direction](../game-art-direction/SKILL.md) |
 | 空间布局、通行 | [game-architecture](../game-architecture/SKILL.md) |
 | 资产、模型、枢轴 | [game-modeling](../game-modeling/SKILL.md) |
-| 需要网页生成视频或收到回传视频 | [game-character](../game-character/SKILL.md) 的[网页生成与回传](../game-character/references/motion-transfer.md#网页生成与回传) |
+| 生成动作参考、续取 H3 任务或收到回传视频 | [game-character](../game-character/SKILL.md) 的[动作参考](../game-character/references/motion-transfer.md#动作参考) |
 | 第一人称手持、拿放、日常交互、NPC 阵容、动作和表演 | [game-character](../game-character/SKILL.md)。操作场景物件时联查模型枢轴、手部接触、物件归属、声音和界面 |
 | HUD、菜单、游戏内设备、交互样稿 | [ui-workbench](../ui-workbench/SKILL.md)。视觉待定时用实机底图选稿，定稿后接入真实数据和操作 |
 | 声音设计、环境声、拟音、配音和混音 | [game-audit](../game-audit/SKILL.md) 的[声音制作](../game-audit/references/sound-design.md)，从声源试听到实机回放 |

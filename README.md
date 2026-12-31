@@ -14,6 +14,8 @@ In Antigravity, type `/game`. In Codex, type `$game`. In other agents, select `g
 
 For a full game, follow the [production guide](skills/game/production.md) from the first player choice through a replay of the delivered build. For Three.js, procedural scenes, shaders or a standalone HTML file, see [browser games](skills/game/references/browser-game.md) and the [offline replay helper](skills/game/scripts/check-offline.mjs).
 
+For [motion references](skills/game-character/references/motion-transfer.md#动作参考), reuse existing footage first. New shots use a separately configured `h3-motion` command when available. Without it, the agent prepares a web handoff. Both paths use `ffprobe` to check the original clip.
+
 For multi-view assets, motion sequences, contact close-ups and effect timing, [generate review sheets](skills/game-lookdev-loop/references/review-sheets.md) from a GLB, stills or a video. Each PNG comes with a JSON record of the inputs and potential capture problems.
 
 If you use pstack, you can ask `reframe` to explore the terminology first, then give the selected brief to `game` in a separate turn. `reframe` stops after rewriting. On its own, `game` looks up relevant terms while the design is open.

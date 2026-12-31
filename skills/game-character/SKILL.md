@@ -1,13 +1,13 @@
 ---
 name: game-character
-description: Create or verify characters, rigs, animation, viewmodels, 片头、过场、预渲染人体与手部特写, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, 网页生成动作参考、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
+description: Create or verify characters, rigs, animation, viewmodels, 片头、过场、预渲染人体与手部特写, 第一人称拿放与日常动作, NPC ensembles, locomotion and facial performance. Use for turnarounds, skinning, contacts, H3 生成动作参考、网页交接、回传视频续作、从动作视频提取轨迹 or baking tracked targets onto Blender controls.
 ---
 
 # Game character
 
 Check the existing rig, clips, and project conventions first. Identify stage, body plan, camera, scale, bind pose, skeleton, target engine, and budgets. Keep advice-only requests read-only in chat. Audit existing rigs from their original bind and animation data.
 
-When gameplay animation needs generated motion reference or the user returns a clip, follow [网页生成与回传](references/motion-transfer.md#网页生成与回传). Prepare the actual game renders, uploads, prompts and settings for the user. Resume from the returned footage.
+For [motion references](references/motion-transfer.md#动作参考), reuse suitable footage or resume an existing job first. Use H3 for new shots by default. Follow the web handoff when requested or when the tool is unavailable.
 
 For footage, tracked 3D points, or a Blender control bake, follow [video tracking and motion transfer](references/motion-transfer.md). Map each tracked point to a movable control bone by hand and verify the saved action on the rig before testing in game.
 
@@ -19,7 +19,7 @@ For realistic human parts in any camera, including a pre-rendered insert, follow
 
 1. Locate the approved body, hands, bind file, weights, actions and loaded variant. Report paths, finger controls and compatibility before assigning shots. Reuse the character or derive a close-up mesh from its rig. When unavailable, evaluate [Humanoit](https://github.com/azakhary/humanoit) or an equivalent licensed rig first. Check character data rights separately from tool code. Give a concrete style or technical reason and a matching camera test before substituting procedural anatomy.
 2. Prove one difficult grip on the bare rig with the actual prop. Check thumb opposition, wrist, deformation, sliding and penetration through approach, load and release from the intended and a second angle. Then fit sleeves or gloves and repeat. Share the verified rig, attachment and action IDs before splitting shots. Geometry proxies only establish framing.
-3. Study a rotatable reference for timing and arcs. Test lateral IK and transitions where movement drives the arms. For missing motion use [start and end poses](references/motion-transfer.md#网页生成与回传). Verify at speed after import or playback, including cuts and control return where applicable. If fingers still fail, compare rig, weights and grip against the failed take before adding surface detail.
+3. Study a rotatable reference for timing and arcs. Test lateral IK and transitions where movement drives the arms. For missing motion use [start and end poses](references/motion-transfer.md#动作参考). Verify at speed after import or playback, including cuts and control return where applicable. If fingers still fail, compare rig, weights and grip against the failed take before adding surface detail.
 
 ## First-person actions
 
