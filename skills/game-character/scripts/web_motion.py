@@ -4,10 +4,12 @@
 import argparse
 import base64
 from contextlib import closing, contextmanager
+import hmac
 import http.client
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import stat
 import subprocess
@@ -59,14 +61,16 @@ def private_text(path):
         raise ValueError("Use an absolute path for the video configuration and key")
     with path.open("r", encoding="utf-8") as stream:
         info = os.fstat(stream.fileno())
-        if path.is_symlink() or not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        if (path.is_symlink() or not stat.S_ISREG(info.st_mode)
+                or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600):
             raise ValueError("Video configuration and key must be private files owned by you (0600)")
         return stream.read().strip()
 
 
 class VideoAPI:
     def __init__(self):
-        config = json.loads(private_text(Path.home() / ".config/game-skills/video.json"))
+        path = os.environ.get("VIDEO_API_CONFIG", Path.home() / ".config/game-skills/video.json")
+        config = json.loads(private_text(Path(path)))
         self.base = urlsplit(config["base_url"])
         self.model = config.get("model")
         self.connection = http.client.HTTPSConnection
@@ -80,6 +84,22 @@ class VideoAPI:
         if not self.key or not self.key.isascii() or not self.key.isprintable():
             raise ValueError("Invalid video API key")
 
+    def error_message(self, response, payload, token):
+        # Only display short structured diagnostics. Never fall back to raw response bodies.
+        try:
+            message = json.loads(response.read(4096))["error"]["message"]
+        except (KeyError, TypeError, ValueError):
+            return ""
+        if not isinstance(message, str):
+            return ""
+        if payload and payload["prompt"] in message:
+            return ""
+        message = "".join(c if c.isprintable() else " " for c in message)
+        if (self.key in message or (token and token in message)
+                or re.search(r"(?i)bearer |authorization|api[_-]?key|data:|[{}]|[A-Za-z0-9_+/=-]{48,}", message)):
+            return ""
+        return " " + " ".join(message.split())[:240]
+
     def request(self, method, route, payload=None, *, token=None, output=None):
         # Only the private user config chooses the origin. http.client never follows redirects.
         headers = {"Authorization": "Bearer " + self.key}
@@ -92,7 +112,8 @@ class VideoAPI:
             conn.request(method, self.base.path.rstrip("/") + route, body, headers)
             with conn.getresponse() as response:
                 if not 200 <= response.status < 300:
-                    raise ValueError(f"Video API {method} returned HTTP {response.status}")
+                    detail = self.error_message(response, payload, token)
+                    raise ValueError(f"Video API {method} returned HTTP {response.status}{detail}")
                 if output is not None:
                     shutil.copyfileobj(response, output)
                     if response.length:
@@ -104,7 +125,7 @@ class VideoAPI:
         return self.request("GET", "/models")["data"]
 
 
-def add_frame(root, path, slot, body):
+def archive_frame(root, path, slot, body):
     probe = subprocess.check_output([
         "ffprobe", "-v", "error", "-protocol_whitelist", "file", "-select_streams", "v:0",
         "-show_entries", "stream=codec_name,width,height", "-of", "json", str(path.resolve())])
@@ -112,18 +133,50 @@ def add_frame(root, path, slot, body):
     fmt = {"png": "png", "mjpeg": "jpeg", "webp": "webp"}.get(stream["codec_name"])
     if not fmt:
         raise ValueError("Use PNG, JPEG or WebP renders")
-    raw = path.read_bytes()
-    (root / f"{slot}.{fmt}").write_bytes(raw)
+    shutil.copyfile(path, root / f"{slot}.{fmt}")
     if slot == "first":
         body.setdefault("size", f"{stream['width']}x{stream['height']}")
-    return f"data:image/{fmt};base64," + base64.b64encode(raw).decode("ascii")
+
+
+def frame_uri(path):
+    return "data:image/" + path.suffix[1:] + ";base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def submission(root, api, replay=False):
+    body = json.loads((root / "options.json").read_text(encoding="utf-8"))
+    if (root / "prompt.txt").read_bytes() != body["prompt"].encode():
+        raise ValueError("Archived prompt changed")
+    for slot in ("first", "last"):
+        for path in root.glob(slot + ".*"):
+            body[slot + "_frame"] = frame_uri(path)
+    refs = sorted(root.glob("ref-*.*"))
+    if refs:
+        body["reference_images"] = [frame_uri(path) for path in refs]
+    token = (root / "idempotency-key").read_text()
+    # Bind replay to the original endpoint, account, key and exact archived inputs.
+    request = json.dumps([api.base.geturl(), token, body], ensure_ascii=False, allow_nan=False).encode()
+    signature = hmac.digest(api.key.encode(), request, "sha256").hex()
+    record = root / "request-signature"
+    if replay:
+        if not record.is_file() or record.read_text() != signature:
+            raise ValueError("Cannot replay: original request, endpoint or account does not match")
+    else:
+        record.write_text(signature)
+    return body, token
+
+
+def submit(job, api, body, token):
+    video_id = api.request("POST", "/videos", body, token=token)["id"]
+    (job / "video-id").write_text(video_id)
+    return video_id
 
 
 def generate(args):
     body = json.load(args.options) if args.options else {}
     if not isinstance(body, dict):
         raise ValueError("Expected a JSON object for video options")
-    if {"base_url", "api_key_file", "api_key", "authorization", "headers"} & body.keys():
+    private = {"video_api_config", "base_url", "api_key_file", "api_key", "authorization", "headers"}
+    if private.intersection(key.lower() for key in body):
         raise ValueError("Keep connection settings and credentials out of generation options")
     for name in ("model", "prompt", "size", "seconds", "frames"):
         value = getattr(args, name)
@@ -131,31 +184,34 @@ def generate(args):
             body[name] = value
     if not body.get("prompt", "").strip():
         raise ValueError("Provide a prompt via --prompt or --options")
-    if args.last and not (args.first or body.get("first_frame")):
-        raise ValueError("A last frame requires a first frame")
     if not shutil.which("ffprobe"):
         raise ValueError("ffprobe is required to verify the downloaded clip")
     api = VideoAPI()
     if not body.get("model"):
         body["model"] = api.model or next(m["id"] for m in api.models() if m.get("ready", True))
-    token = uuid4().hex
     with fresh_job(args) as root:
         (root / "prompt.txt").write_text(body["prompt"], encoding="utf-8")
-        frames = {slot + "_frame": add_frame(root, path, slot, body)
-                  for slot, path in (("first", args.first), ("last", args.last)) if path}
+        for slot, path in (("first", args.first), ("last", args.last)):
+            if path:
+                archive_frame(root, path, slot, body)
+        for index, path in enumerate(args.ref, 1):
+            archive_frame(root, path, f"ref-{index:04d}", body)
         (root / "options.json").write_text(json.dumps(body, ensure_ascii=False), encoding="utf-8")
-        body.update(frames)
-        (root / "idempotency-key").write_text(token)
-    # An interruption after POST must never turn resume into a new submission.
-    video_id = api.request("POST", "/videos", body, token=token)["id"]
-    (args.job / "video-id").write_text(video_id)
+        (root / "idempotency-key").write_text(uuid4().hex)
+        if args.keep_remote:
+            (root / "keep-remote").touch()
+        body, token = submission(root, api)
+    submit(args.job, api, body, token)
     resume(args.job, api)
 
 
-def resume(job, api=None):
+def resume(job, api=None, *, replay=False):
     if (job / "send/settings.txt").exists():
         raise ValueError("Use receive for returned web clips")
     print((job / "resume.txt").read_text(encoding="utf-8"))
+    keep = (job / "keep-remote").exists()
+    if keep:
+        print(f"Keeping remote clip. Use {job / 'video-id'} for extend_from.")
     archived = job / "takes/take-01/source.mp4"
     if archived.is_file():
         print(archived)
@@ -167,6 +223,9 @@ def resume(job, api=None):
         # Older clients left the task ID in a sidecar next to the intended output.
         identity = next(job.glob("take.mp4.*-job"), identity)
     video_id = identity.read_text().strip() if identity.is_file() and not identity.is_symlink() else ""
+    if replay and not identity.exists() and not identity.is_symlink():
+        api = VideoAPI()
+        video_id = submit(job, api, *submission(job, api, replay=True))
     if video_id in ("", ".", ".."):
         raise ValueError("Submission uncertain. Check the original request before resubmitting.")
     api = api or VideoAPI()
@@ -185,6 +244,8 @@ def resume(job, api=None):
         with path.open("xb") as stream:
             api.request("GET", route + "/content", output=stream)
         receive(job, path)
+    if keep:
+        return
     try:
         api.request("DELETE", route)
     except (OSError, ValueError, http.client.HTTPException):
@@ -231,6 +292,8 @@ def main():
     start.add_argument("job", type=Path)
     start.add_argument("--first", type=Path)
     start.add_argument("--last", type=Path)
+    start.add_argument("--ref", action="append", type=Path, default=[], help="reference image, repeat in pin order")
+    start.add_argument("--keep-remote", action="store_true", help="keep the result for extend_from")
     start.add_argument("--model")
     start.add_argument("--prompt")
     start.add_argument("--size")
@@ -240,6 +303,7 @@ def main():
     start.add_argument("--notes", dest="resume", default="", help="private local continuation notes")
     fetch = commands.add_parser("resume", help="retrieve a video without a new submission")
     fetch.add_argument("job", type=Path)
+    fetch.add_argument("--replay", action="store_true", help="replay a lost POST only while its idempotency key is live")
     add = commands.add_parser("receive")
     add.add_argument("job", type=Path)
     add.add_argument("video", type=Path, nargs="+")
@@ -250,7 +314,7 @@ def main():
         elif args.command == "generate":
             generate(args)
         elif args.command == "resume":
-            resume(args.job)
+            resume(args.job, replay=args.replay)
         elif args.command == "pack":
             if not all(value.strip() for value in (args.settings, args.prompt, args.resume)):
                 parser.error("settings, prompt and resume must be nonempty")

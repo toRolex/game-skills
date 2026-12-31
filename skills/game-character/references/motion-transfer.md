@@ -22,11 +22,11 @@ python3 -I "$S" generate "$job" --prompt "$prompt" --notes "$notes" \
   --first "$first" --last "$last" --options "$options_json"
 ```
 
-首尾图支持 PNG、JPEG、WebP。省略尾图可用单帧，纯文字省略两图。默认沿用首图尺寸，指定 `--size` 时保持比例。可用 `--seconds` 指定小数秒或 `--frames` 指定帧数。可选 `--options` 读取 JSON 文件或用 `-` 读标准输入，透传模型参数，显式命令参数优先。每次修订使用新目录。
+图片支持 PNG、JPEG、WebP。按模型能力传首图、尾图或两者，纯文字省略两图。默认沿用首图尺寸，可用 `--size` 指定画幅。`--seconds` 支持小数，或用 `--frames` 指定帧数。`--options` 读取 JSON 文件或用 `-` 读标准输入，显式参数优先。
 
-中断后确认原进程退出，执行 `python3 -I "$S" resume "$job"`。它先查本地片段，再按原任务编号取回。没有编号时保留原目录和幂等键，先核实提交结果，避免重复生成。通过解码检查并入库后才清理远端副本。
-
-服务由用户目录的 `~/.config/game-skills/video.json` 配置，字段为 `base_url`（含 `/v1`）、`api_key_file`（绝对路径）和可选的 `model`。配置和密钥文件均用权限 `0600`，留在项目外。只把生成参数放进 `--options`。
+- 多图参考按顺序重复 `--ref "$image"`，在 JSON 里按相同顺序给 `pins`。需要续拍时，原任务加 `--keep-remote`，下次把原目录 `video-id` 文件内容作为 `extend_from` 传入新目录。默认验片入库后删除远端副本。
+- 中断后确认原进程退出，运行 `python3 -I "$S" resume "$job"`。没有编号时默认不重投。仅在确认服务支持幂等且原进程的记录仍有效时，才加 `--replay` 用原键和本地存档重放。服务重启或记录过期可能重复生成。不要改动原目录或切换服务。
+- 用户级 `~/.config/game-skills/video.json` 可由 `VIDEO_API_CONFIG` 指向其他绝对路径。字段为 `base_url`（含 `/v1`）、`api_key_file`（绝对路径）和可选的 `model`。配置和密钥都用项目外的普通文件，权限 `0600`。只把生成参数放进 `--options`。
 
 ### 网页生成与回传
 

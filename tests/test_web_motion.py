@@ -20,6 +20,7 @@ class WebMotionTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.env = dict(os.environ, HOME=str(self.root))
+        self.env.pop("VIDEO_API_CONFIG", None)
         self.job = self.root / "reach-v1"
         self.frames = []
         for color in ("red", "blue"):
@@ -36,6 +37,7 @@ class WebMotionTest(unittest.TestCase):
         target = [] if mode == "models" else [self.job]
         result = subprocess.run([sys.executable, "-I", SCRIPT, mode, *target, *args],
                                 input=options, capture_output=True, text=True, env=self.env)
+        self.stderr = result.stderr
         self.assertNotIn("test-credential", result.stdout + result.stderr)
         self.assertEqual(result.returncode == 0, success, result.stderr)
         return result.stdout
@@ -70,7 +72,7 @@ class WebMotionTest(unittest.TestCase):
                     "/v1/videos/job_1/content": clip.read_bytes(),
                 }.get(self.path, b"")
                 if code >= 300:
-                    data = b"test-credential"
+                    data = getattr(test, "error_body", b"test-credential")
                 self.send_header("Content-Length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
@@ -159,6 +161,77 @@ class WebMotionTest(unittest.TestCase):
         self.command("resume", success=False)
         self.assertEqual(len(self.calls), 1)
         self.assertEqual(self.calls[0][3], (self.job / "idempotency-key").read_text())
+
+    def test_reference_order_and_keep_after_resume(self):
+        self.service()
+        self.errors["/v1/videos/job_1/content"] = "disconnect"
+        self.command("generate", "--ref", self.frames[1], "--ref", self.frames[0], "--keep-remote",
+                     "--prompt", "study", "--options", "-", options='{"pins":[null,20]}', success=False)
+        post = self.calls[0][2]
+        self.assertEqual(post["pins"], [None, 20])
+        self.assertNotIn("data:image", (self.job / "options.json").read_text())
+        for i, image in enumerate(reversed(self.frames)):
+            self.assertEqual(base64.b64decode(post["reference_images"][i].split(",")[1]), image.read_bytes())
+            self.assertEqual((self.job / f"ref-{i+1:04d}.png").read_bytes(), image.read_bytes())
+        self.errors.clear()
+        self.assertIn("extend_from", self.command("resume"))
+        self.assertNotIn("DELETE", [c[0] for c in self.calls])
+
+    def test_explicit_replay_checks_endpoint_and_archive(self):
+        self.service()
+        self.errors["/v1/videos"] = "disconnect"
+        self.command("generate", "--prompt", "study", "--ref", self.frames[0], "--last", self.frames[1],
+                     "--options", "-", options='{"seed":0}', success=False)
+        self.errors.clear()
+        for file in ("idempotency-key", "prompt.txt", "ref-0001.png", "last.png", "options.json"):
+            path = self.job / file
+            saved = path.read_bytes()
+            path.write_bytes(saved.replace(b'"seed": 0', b'"seed": 1') if file == "options.json" else saved + b"x")
+            self.command("resume", "--replay", success=False)
+            path.write_bytes(saved)
+        config = self.cfg.read_text()
+        self.cfg.write_text(config.replace("/v1", "/other"))
+        self.command("resume", "--replay", success=False)
+        self.cfg.write_text(config)
+        self.assertEqual(len(self.calls), 1)
+        self.frames[0].unlink()
+        self.command("resume", "--replay")
+        self.command("resume", "--replay")
+        self.assertEqual([c for c in self.calls if c[0] == "POST"], [self.calls[0]] * 2)
+        self.assertNotIn("first_frame", self.calls[0][2])
+        self.assertIn("last_frame", self.calls[0][2])
+
+    def test_video_api_config_override(self):
+        self.service()
+        alt = self.cfg.rename(self.root / "alt.json")
+        self.env["VIDEO_API_CONFIG"] = str(alt)
+        self.command("models")
+        self.command("generate", "--prompt", "test", "--options", "-",
+                     options='{"VIDEO_API_CONFIG": "/other"}', success=False)
+        self.cfg.symlink_to(alt)
+        self.env["VIDEO_API_CONFIG"] = str(self.cfg)
+        self.command("models", success=False)
+        self.env["VIDEO_API_CONFIG"] = "alt.json"
+        self.command("models", success=False)
+        self.env["VIDEO_API_CONFIG"] = str(alt)
+        alt.chmod(0o644)
+        self.command("models", success=False)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_bounded_api_diagnostics(self):
+        self.service()
+        self.errors["/v1/videos"] = 400
+        for i, detail in enumerate(("invalid duration\n\x1b", "Bearer test-credential", "body: private prompt",
+                                    "data:image/png;base64,xyz", "x" * 5000)):
+            self.job = self.root / str(i)
+            self.error_body = json.dumps({"error": {"message": detail}}).encode()
+            self.command("generate", "--prompt", "private prompt", success=False)
+            self.assertIn("HTTP 400", self.stderr)
+            self.assertNotIn("\x1b", self.stderr)
+            if i == 0:
+                self.assertIn("invalid duration", self.stderr)
+            else:
+                self.assertNotIn(detail[:15], self.stderr)
 
     def test_no_redirect_and_private_config_only(self):
         self.service()
