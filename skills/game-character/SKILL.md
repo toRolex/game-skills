@@ -46,7 +46,7 @@ uv run --no-project --with 'pillow>=10.1' python "$S/align_turnaround.py" \
 
 Use `uv run --offline` with cached wheels or a project Python with Pillow. Inspect `hero_align_check.png` at full size. Matching height and aspect ratio do not prove consistent face, profile, hand count, or limb layout.
 
-For unfamiliar gestures, pose first and last contact in Blender, study a permitted motion reference for timing and arcs, reconstruct intermediate poses in 3D, and verify contact from a second angle because single-view video leaves depth ambiguous. Test approach, grab, release, interruption, and return to player control in game. Reuse or blend licensed clips only after verifying them on the target rig.
+For unfamiliar gestures, [frame the full action](references/motion-transfer.md#动作参考) from the starting pose through the requested outcome. Mark contacts separately. Reconstruct intermediate poses in 3D and verify contact from a second angle because single-view video leaves depth ambiguous. Test approach, grab, release, interruption, and return to player control in game. Reuse or blend licensed clips only after verifying them on the target rig.
 
 ## Rig and animate
 
