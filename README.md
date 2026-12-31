@@ -14,7 +14,9 @@ In Antigravity, type `/game`. In Codex, type `$game`. In other agents, select `g
 
 For a full game, follow the [production guide](skills/game/production.md) from the first player choice through a replay of the delivered build. For Three.js, procedural scenes, shaders or a standalone HTML file, see [browser games](skills/game/references/browser-game.md) and the [offline replay helper](skills/game/scripts/check-offline.mjs).
 
-For [motion references](skills/game-character/references/motion-transfer.md#动作参考), reuse existing footage first. For new shots the agent can use a configured video API or prepare a web handoff. Both paths use `ffprobe` to check the original clip.
+For [motion references](skills/game-character/references/motion-transfer.md#动作参考), import existing footage with Python and `ffprobe`. From the game root, run `python3 .agents/skills/game-character/scripts/web_motion.py receive review/web-motion/reach-v1 clip.mp4`. Each take keeps its original file and probe report. This works offline without a video service.
+
+Only an explicit request for model-generated footage enables generation. The optional `video-use` skill handles credentials, submission, and recovery. If your agent installs it elsewhere, set `VIDEO_USE_CLI` to the absolute path of its `scripts/generate.mjs`. Run `python3 -I -m unittest discover -s tests -v` with that variable set to include the local service integration tests on macOS or Linux.
 
 For multi-view assets, motion sequences, contact close-ups and effect timing, [generate review sheets](skills/game-lookdev-loop/references/review-sheets.md) from a GLB, stills or a video. Each PNG comes with a JSON record of the inputs and potential capture problems.
 
