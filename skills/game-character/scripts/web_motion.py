@@ -1,4 +1,4 @@
-"""Generate motion references or bundle web inputs, then archive the original takes."""
+"""Generate or import motion references, then archive the original takes."""
 
 import argparse
 import json
@@ -8,7 +8,6 @@ import subprocess
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile
 
 
 @contextmanager
@@ -21,29 +20,6 @@ def fresh_job(args):
         (root / "resume.txt").write_text(args.resume + "\n", encoding="utf-8")
         yield root
         root.rename(args.job)
-
-
-def pack(args):
-    with fresh_job(args) as root:
-        upload = root / "send"
-        upload.mkdir()
-        slots = []
-        for index, (slot, source) in enumerate(args.upload, 1):
-            path = Path(source)
-            if not path.is_file() or not path.stat().st_size:
-                raise ValueError(f"Missing or empty input: {path}")
-            name = f"{index:02d}-{path.name}"
-            shutil.copyfile(path, upload / name)
-            slots.append(f"{slot} ← {name}")
-        card = [args.job.name, *slots, "", args.settings, "", "提示词", args.prompt]
-        if args.negative:
-            card.extend(["", "负面提示词", args.negative])
-        card.extend(["", "生成后请将下载的原视频直接发回对话，无需改名或转码。"])
-        (upload / "settings.txt").write_text("\n".join(card) + "\n", encoding="utf-8")
-        with ZipFile(root / f"{args.job.name}.zip", "x") as bundle:
-            for path in sorted(upload.iterdir()):
-                bundle.write(path, path.name)
-    print(args.job / "send" / "settings.txt")
 
 
 def video_use():
@@ -123,8 +99,6 @@ def generate(args):
 
 
 def resume(job, *, replay=False):
-    if (job / "send/settings.txt").exists():
-        raise ValueError("Use receive for returned web clips")
     print((job / "resume.txt").read_text(encoding="utf-8"))
     archived = job / "takes/take-01/source.mp4"
     if archived.is_file():
@@ -179,12 +153,6 @@ def receive(job, video):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    create = commands.add_parser("pack")
-    create.add_argument("job", type=Path)
-    create.add_argument("--upload", nargs=2, action="append", metavar=("SLOT", "FILE"), default=[])
-    for key in ("settings", "prompt", "resume"):
-        create.add_argument("--" + key, required=True)
-    create.add_argument("--negative")
     commands.add_parser("models", help="show the configured video-use model and capabilities")
     start = commands.add_parser("generate", help="generate and archive one motion reference")
     start.add_argument("job", type=Path)
@@ -202,7 +170,7 @@ def main():
     recover = commands.add_parser("resume", help="retrieve a video without a new submission")
     recover.add_argument("job", type=Path)
     recover.add_argument("--replay", action="store_true", help="replay a lost POST only while its idempotency key is live")
-    add = commands.add_parser("receive", help="import original footage locally, with or without a web bundle")
+    add = commands.add_parser("receive", help="import original footage locally")
     add.add_argument("job", type=Path)
     add.add_argument("video", type=Path, nargs="+")
     args = parser.parse_args()
@@ -213,16 +181,8 @@ def main():
             generate(args)
         elif args.command == "resume":
             resume(args.job, replay=args.replay)
-        elif args.command == "pack":
-            if not all(value.strip() for value in (args.settings, args.prompt, args.resume)):
-                parser.error("settings, prompt and resume must be nonempty")
-            pack(args)
         else:
-            settings = args.job / "send/settings.txt"
-            if settings.is_file():
-                print((args.job / "resume.txt").read_text(encoding="utf-8"))
-                print(settings.read_text(encoding="utf-8"))
-            elif (args.job / "resume.txt").exists():
+            if (args.job / "resume.txt").exists():
                 raise ValueError("Use a fresh directory for imported clips or resume the existing job")
             for video in args.video:
                 receive(args.job, video)

@@ -8,7 +8,6 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
-from zipfile import ZipFile
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/game-character/scripts/web_motion.py"
 
@@ -30,9 +29,6 @@ class WebMotionTest(unittest.TestCase):
             subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i",
                             f"color={color}:size=128x72", "-frames:v", "1", str(path)], check=True)
             self.frames.append(path)
-        self.inputs = ["--upload", "首帧", self.frames[0], "--upload", "尾帧", self.frames[1],
-                       "--settings", "首尾帧 16:9", "--prompt", "右手接触把手\n固定机位",
-                       "--negative", "切镜", "--resume", "private-rig.blend"]
 
     def command(self, mode, *args, success=True, options=None):
         target = [] if mode == "models" else [self.job]
@@ -134,7 +130,6 @@ class WebMotionTest(unittest.TestCase):
             self.assertEqual(data.pop(name + "_frame"), "data:image/png;base64," +
                              base64.b64encode(source.read_bytes()).decode())
         self.assertEqual(data, dict(options, model="demo", prompt="握住把手", seconds=1.25, size="128x72"))
-        self.assertFalse(list(self.job.glob("*.zip")))
         self.assertEqual((self.job / "resume.txt").read_text().strip(), "private-rig.blend")
         take = self.job / "takes/take-01"
         self.assertEqual((take / "source.mp4").read_bytes(), (self.root / "clip.mp4").read_bytes())
@@ -342,15 +337,20 @@ class WebMotionTest(unittest.TestCase):
         self.command("resume", "--replay", success=False)
         self.assertFalse(self.calls)
 
-    def test_manual_import_without_install_or_handoff(self):
+    def test_manual_import_keeps_multiple_originals_without_video_use(self):
         self.env["VIDEO_USE_CLI"] = str(self.root / "missing.mjs")
+        self.command("generate", "--prompt", "move", success=False)
         self.command("receive", self.frames[0], success=False)
         self.assertFalse(self.job.exists())
-        clip = self.root / "clip.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=size=128x72",
-                        "-frames:v", "12", "-c:v", "mpeg4", clip], check=True)
-        self.command("receive", clip)
-        self.assertEqual((self.job / "takes/take-01/source.mp4").read_bytes(), clip.read_bytes())
+        for i, path in enumerate(self.frames, 1):
+            clip = path.with_name(f"clip {i}.mp4")
+            subprocess.run(["ffmpeg", "-v", "error", "-loop", "1", "-i", str(path),
+                            "-frames:v", "12", "-c:v", "mpeg4", str(clip)], check=True)
+            self.command("receive", clip)
+            take = self.job / "takes" / f"take-{i:02d}"
+            info = json.loads((take / "probe.json").read_text())["streams"][0]
+            self.assertEqual((info["width"], info["height"], info["nb_read_frames"]), (128, 72, "12"))
+            self.assertEqual((take / "source.mp4").read_bytes(), clip.read_bytes())
 
     def test_legacy_download_without_config(self):
         self.job.mkdir()
@@ -360,50 +360,6 @@ class WebMotionTest(unittest.TestCase):
         self.command("resume")
         self.command("resume")
         self.assertTrue((self.job / "takes/take-01/probe.json").is_file())
-
-    def test_missing_config_allows_web_handoff(self):
-        self.command("generate", "--prompt", "move", success=False)
-        self.command("pack", *self.inputs)
-        self.command("resume", success=False)
-
-    def test_upload_order_and_privacy(self):
-        self.command("pack", *self.inputs)
-        self.command("pack", *self.inputs, success=False)
-        with ZipFile(self.job / "reach-v1.zip") as bundle:
-            self.assertEqual(bundle.namelist(), ["01-frame.png", "02-frame.png", "settings.txt"])
-            for i, path in enumerate(self.frames, 1):
-                self.assertEqual(bundle.read(f"0{i}-frame.png"), path.read_bytes())
-            card = bundle.read("settings.txt").decode()
-            for value in ("首帧 ← 01-frame.png", "尾帧 ← 02-frame.png", "首尾帧 16:9", "右手接触把手\n固定机位", "切镜"):
-                self.assertIn(value, card)
-            self.assertNotIn("private-rig", card)
-
-    def test_text_only(self):
-        self.command("pack", "--settings", "文生视频", "--prompt", "雨滴落下", "--resume", "vfx")
-        with ZipFile(self.job / "reach-v1.zip") as bundle:
-            self.assertEqual(bundle.namelist(), ["settings.txt"])
-            self.assertIn("雨滴落下", bundle.read("settings.txt").decode())
-
-    def test_missing_upload_allows_retry(self):
-        self.command("pack", *self.inputs, "--upload", "道具", self.root / "missing", success=False)
-        self.command("pack", *self.inputs)
-
-    def test_resume_and_keep_multiple_originals(self):
-        self.command("pack", *self.inputs)
-        self.command("receive", self.frames[0], success=False)
-        for i, path in enumerate(self.frames, 1):
-            clip = path.with_name("网页下载 1.mp4")
-            subprocess.run(["ffmpeg", "-v", "error", "-loop", "1", "-i", str(path),
-                            "-frames:v", "12", "-c:v", "mpeg4", str(clip)], check=True)
-            message = self.command("receive", clip)
-            self.assertIn("private-rig.blend", message)
-            take = self.job / "takes" / f"take-{i:02d}"
-            info = json.loads((take / "probe.json").read_text())["streams"][0]
-            self.assertEqual((info["width"], info["height"], info["nb_read_frames"]), (128, 72, "12"))
-        for i, path in enumerate(self.frames, 1):
-            original = path.with_name("网页下载 1.mp4")
-            self.assertEqual((self.job / "takes" / f"take-{i:02d}" / "source.mp4").read_bytes(),
-                             original.read_bytes())
 
 
 if __name__ == "__main__":
