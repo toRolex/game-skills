@@ -24,7 +24,7 @@ description: 游戏制作、过场动画、局部特写、返修和派工总入�
 | 确定画风、首景选稿 | [game-art-direction](../game-art-direction/SKILL.md) |
 | 空间布局、通行 | [game-architecture](../game-architecture/SKILL.md) |
 | 资产、模型、枢轴 | [game-modeling](../game-modeling/SKILL.md) |
-| 动作参考、断线续取、视频回传 | [动作参考](../game-character/references/motion-transfer.md#动作参考)。仅在用户明确要求用生成式视频模型出片或续拍时调用 `video-use` |
+| 动作参考、续拍、断线续取、视频回传 | [动作参考](../game-character/references/motion-transfer.md#动作参考)。优先复用合用的已有三维或视频参考；缺少合用参考或用户指定新拍、续拍时，用已配置 `video-use` 或网页交接生成 |
 | 第一人称手持、拿放、日常交互、NPC 阵容、动作和表演 | [game-character](../game-character/SKILL.md)。操作场景物件时联查模型枢轴、手部接触、物件归属、声音和界面 |
 | HUD、菜单、游戏内设备、交互样稿 | [ui-workbench](../ui-workbench/SKILL.md)。视觉待定时用实机底图选稿，定稿后接入真实数据和操作 |
 | 声音设计、环境声、拟音、配音和混音 | [game-audit](../game-audit/SKILL.md) 的[声音制作](../game-audit/references/sound-design.md)，从声源试听到实机回放 |
