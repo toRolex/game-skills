@@ -16,20 +16,16 @@
 
 ### 导入与续取
 
-在游戏根目录运行 [web_motion.py](../scripts/web_motion.py)。`receive` 可离线直接导入，也可接收网页回传。每条原片和 `ffprobe` 记录都保存在独立的 `takes/take-*/` 目录。
+在游戏根目录运行 [web_motion.py](../scripts/web_motion.py)。`receive` 可离线导入本地已有参考视频，每条原片和 `ffprobe` 记录都保存在独立的 `takes/take-*/` 目录。
 
 ```sh
 S=.agents/skills/game-character/scripts/web_motion.py
 python3 "$S" receive review/web-motion/reach-v1 clip.mp4
 ```
 
-用视频模型生成或续拍参考时，先读取 `video-use`，运行 `python3 "$S" models` 核实能力。新片用 `generate JOB --first first.png --last last.png --options shot.json` 提交到新目录（多参考图改用多个 `--ref`）；续拍把原任务 `receipt.json` 中的 `id` 写入 `shot.json` 的 `extend_from`，用 `generate NEW_JOB --options shot.json` 提交到新目录。把提示词和模型参数写入 `shot.json`，密钥和地址留在 `video-use` 的私有配置中。只发送获准的素材，仅使用已配置服务，不自行转付费云接口。用户指定网页或未提交且服务不可用时，走[网页交接](#网页生成与回传)。
+用视频模型生成或续拍参考时，先读取 `video-use`，运行 `python3 "$S" models` 核实能力。新片用 `generate JOB --first first.png --last last.png --options shot.json` 提交到新目录（多参考图改用多个 `--ref`）；续拍把原任务 `receipt.json` 中的 `id` 写入 `shot.json` 的 `extend_from`，用 `generate NEW_JOB --options shot.json` 提交到新目录。把提示词和模型参数写入 `shot.json`，密钥和地址留在 `video-use` 的私有配置中。只发送获准的素材，仅使用已配置服务，不自行转付费云接口；未配置或服务不可用时停止提交并报告原因。
 
 断线后确认旧进程已退出，运行 `python3 "$S" resume JOB`。已有任务 ID 时只续取。缺 ID 时先核实原任务，只有确认原服务仍识别同一幂等键，才用 `resume JOB --replay`。旧版任务缺收据且无 ID 时停止重放。合成片仅供动作研究，不能作为实机证据。
-
-### 网页生成与回传
-
-沿用已有交接包。新任务按网页实际槽位和上传顺序交付编号、ZIP、原件、设置和分框提示。无尾帧槽则留作验收，无负面框则合并必要约束。只报核实的费用。用户自行登录、提交并决定付费重试。回传按画面和笔记匹配原任务，只有歧义时才问编号。
 
 ## Choose a tracking spec
 
